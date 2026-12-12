@@ -218,7 +218,7 @@ html body #mainApp#mainApp#mainApp#mainApp #content .phone-row-amount.is-late{co
 html body #mainApp#mainApp#mainApp#mainApp #content :is(.phone-row-sub,.phone-row-meta,td>span:not(.phone-row-amount):not(.badge)){font-weight:400!important}
 /* Menu: group names 13/600, items 16/600, the name card 16/600. */
 html body #sidebar#sidebar :is(.nav-group){font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
-html body #sidebar#sidebar :is(.nav-item){font-size:16px!important;font-weight:600!important}
+html body #sidebar#sidebar :is(.nav-item,.drawer-theme){font-size:16px!important;font-weight:600!important}
 html body #sidebar#sidebar .drawer-avatar{font-weight:600!important}
 html body #sidebar#sidebar .bookuna-wordmark small{font-size:13px!important;font-weight:400!important}
 /* Widgets sheet: the previews follow the tiles (no dots, ink/grey bars, ink numbers); "on" is an ink tick. */
