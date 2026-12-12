@@ -9,7 +9,13 @@
    - the next screen already slides in beside it, so you see where you are going. It is the screen as you last left it
      (kept when you left that tab, nothing is rendered during the swipe), swapped for the fresh one when the swipe lands;
    - letting go finishes the move at the speed of your flick, both screens together, instead of a fade and a second
-     slide-in; the tab bar switches the moment you let go. */
+     slide-in; the tab bar switches the moment you let go.
+
+   Dubbel gecheckt (Kwin 2026-12-12: "als we swipen dat alles soepel verloopt"), measured on a phone-sized screen with a 4x slower CPU:
+   - the screen beside you was put into the page at the first move of your finger, so the phone had to lay out a whole list
+     right then (70-370 ms) and the screen stood still before it jumped to your finger. Now the tabs left and right of you are
+     placed, hidden, when the phone has a quiet moment; the swipe itself only moves them;
+   - the screen width is read once per swipe, not on every move (that forced the page to be measured again each frame). */
 (function(){
   'use strict';
   var root=document.documentElement;
@@ -26,7 +32,7 @@
   var EASE='cubic-bezier(.22,.75,.25,1)';
   function currentPage(){try{return typeof page==='string'?page:null}catch(e){return null}}
   function tabs(){return Array.prototype.map.call(document.querySelectorAll('#mobileBottomNav [data-mobile-page]'),function(el){return el.getAttribute('data-mobile-page')})}
-  function width(){return window.innerWidth||390}
+  function width(){return (g&&g.w)||window.innerWidth||390}
   function tick(){try{var h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.boekunaHaptic;if(h){h.postMessage('tap');return}}catch(e){}try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}}
   function sideScroller(el,stop){
     for(;el&&el!==stop;el=el.parentElement){
@@ -61,6 +67,7 @@
     if(!k.kids.length)return;
     k.kids.forEach(function(n){k.box.appendChild(n)});
     delete k.kids;
+    unpark(k.from);
     kept[k.from]=k;
   }
   function wrapNavigate(){
@@ -87,24 +94,65 @@
      When the phone has a quiet moment, the tabs left and right of this one are drawn once into the same stand-in as a
      kept screen, at the top (where a tab you open fresh starts). Nothing is shown and nothing listens until you swipe. */
   var RENDER={dashboard:'renderDashboard',invoices:'renderInvoices',expenses:'renderExpenses',documents:'renderDocuments'};
-  function prerender(name){
+  function renderHtml(fn){
+    return typeof window.renderMemoized==='function'&&typeof renderMemo!=='undefined'?(function(){var outer=renderMemo;renderMemo=outer||new Map();try{return fn()}finally{if(!outer)renderMemo=null}})():fn();
+  }
+  function settled(){var p=Promise.resolve();for(var i=0;i<12;i++)p=p.then(function(){});return p}
+  /* Dubbel gecheckt (2026-12-12): a tab drawn from its bare HTML looked different from the real one (plain table rows, big
+     cents, no day headings), so the first swipe there ended with the screen jumping into its real look. The finishing touches
+     (phone rows, cents, day headings, ...) come from helpers that watch the real #content. So for one moment the real #content
+     holds that tab: the helpers finish it, its finished parts move into the stand-in, and the screen you are on goes back.
+     All of this happens between two frames (only microtasks in between), so nothing of it is ever painted; motion.js and the
+     other helpers that react to a new screen leave it alone (window.__boekunaPeekRender). */
+  async function prerender(name){
     var k=kept[name];if(k&&Date.now()-k.at<KEEP)return;
     var fn=window[RENDER[name]],content=document.getElementById('content'),now=currentPage();
-    if(typeof fn!=='function'||!content||!now||now===name||!phone.matches)return;
-    var box=document.createElement('div'),html;
-    try{
-      page=name;
-      html=typeof window.renderMemoized==='function'&&typeof renderMemo!=='undefined'?(function(){var outer=renderMemo;renderMemo=outer||new Map();try{return fn()}finally{if(!outer)renderMemo=null}})():fn();
-      box.id='content';
-      box.className=String(content.className||'').replace(/\b(motion-enter|motion-dir-left|motion-dir-right|bk-paging|bk-peek)\b/g,'').trim()+' bk-peek';
-      box.dataset.page=name;box.setAttribute('aria-hidden','true');box.setAttribute('inert','');
-      box.innerHTML=html;
-      if(typeof window.applyPhoneBand==='function')window.applyPhoneBand(box);
-    }catch(e){return}
-    finally{page=now}
+    if(typeof fn!=='function'||!content||!now||now===name||!phone.matches||g)return;
+    var active=document.activeElement;
+    var real=active&&active!==document.body&&content.contains(active)?null:Array.prototype.slice.call(content.childNodes); // never take away a field you are typing in
+    var box=document.createElement('div'),html,kids=null;
+    try{page=name;html=renderHtml(fn)}catch(e){page=now;return}
+    page=now;
+    box.id='content';
+    box.className=String(content.className||'').replace(/\b(motion-enter|motion-dir-left|motion-dir-right|bk-paging|bk-peek)\b/g,'').trim()+' bk-peek';
+    box.dataset.page=name;box.setAttribute('aria-hidden','true');box.setAttribute('inert','');
+    if(real){
+      var y=window.scrollY,cls=content.className,dp=content.getAttribute('data-page'),st=content.getAttribute('style');
+      window.__boekunaPeekRender=true;
+      try{
+        page=name;content.setAttribute('data-page',name);content.innerHTML=html;
+        if(typeof window.applyPhoneBand==='function')window.applyPhoneBand(content);
+        await settled();
+        // Helpers that wait a frame for their finishing touch do it now (vertrouwen.js: "Meerdere kiezen").
+        try{document.dispatchEvent(new CustomEvent('boekuna-peek-render',{detail:{page:name}}))}catch(e){}
+        await settled();
+        kids=Array.prototype.slice.call(content.childNodes);
+      }catch(e){kids=null}
+      finally{
+        page=now;
+        content.replaceChildren.apply(content,real);
+        content.className=cls;
+        if(dp===null)content.removeAttribute('data-page');else content.setAttribute('data-page',dp);
+        if(st===null)content.removeAttribute('style');else content.setAttribute('style',st);
+        await settled();
+        window.__boekunaPeekRender=false;
+        if(window.scrollY!==y)window.scrollTo({top:y,left:0,behavior:'instant'});
+      }
+    }
+    if(kids)kids.forEach(function(n){box.appendChild(n)});
+    else{
+      try{page=name;box.innerHTML=html;if(typeof window.applyPhoneBand==='function')window.applyPhoneBand(box)}catch(e){return}
+      finally{page=now}
+    }
+    if(currentPage()!==now)return; // you moved on meanwhile
+    unpark(name);
     kept[name]={box:box,top:content.getBoundingClientRect().top+(window.scrollY||0),at:Date.now(),from:name};
   }
   var preTimer=0;
+  function moving(){
+    var content=document.getElementById('content');
+    try{return !!content&&content.getAnimations({subtree:true}).some(function(a){var t=a.effect&&a.effect.getComputedTiming?a.effect.getComputedTiming():null;return a.playState==='running'&&t&&isFinite(t.endTime)})}catch(e){return false}
+  }
   function prerenderNeighbours(){
     clearTimeout(preTimer);
     preTimer=setTimeout(function(){
@@ -112,28 +160,74 @@
       idle(function(){
         if(g)return; // never in the middle of a swipe
         var order=tabs(),at=order.indexOf(currentPage());if(at<0)return;
-        [order[at+1],order[at-1]].forEach(function(name){if(name)prerender(name)});
+        var near=[order[at+1],order[at-1]].filter(Boolean),from=currentPage();
+        unparkAll(near);
+        // Drawing a screen and laying it out are the costly parts, so each gets its own quiet moment.
+        (function step(i,tries){
+          var name=near[i];if(!name)return;
+          idle(function(){
+            if(g||currentPage()!==from)return;
+            // Taking the screen's parts out for a moment would restart what is still moving on it (chart bars, a count-up line).
+            if(moving()&&(tries||0)<12){setTimeout(function(){step(i,(tries||0)+1)},250);return}
+            prerender(name).then(function(){
+              idle(function(){if(!g&&currentPage()===from)park(name);step(i+1)},{timeout:2000});
+            });
+          },{timeout:2000});
+        })(0);
       },{timeout:1500});
     },450);
   }
   if(document.readyState==='complete')prerenderNeighbours();else window.addEventListener('load',prerenderNeighbours,{once:true});
   // Data that changed elsewhere (a sync, an edit) makes a kept screen old news.
-  window.addEventListener('pagehide',function(){kept={}});
+  window.addEventListener('pagehide',function(){unparkAll();kept={}});
 
-  // Place the kept screen beside the real one, exactly where it will be once that tab opens.
+  /* ---------- Parked beside you, hidden, before you swipe ----------
+     A kept screen is put into the page (hidden, not clickable) as soon as the phone is quiet, so it is already laid out when
+     your finger starts to move. Its ids are taken off: the real page must never find a field or button of a screen you only see. */
+  // Parked far off the side of the screen rather than hidden: showing it is then only a move, nothing inside it has to change.
+  var parked={},AWAY='translate3d(-400vw,0,0)';
+  function quietIds(box){
+    Array.prototype.forEach.call(box.querySelectorAll('[id]'),function(el){el.setAttribute('data-bk-id',el.id);el.removeAttribute('id')});
+  }
+  function park(name){
+    var k=kept[name],content=document.getElementById('content');
+    if(!k||!content||!phone.matches||Date.now()-k.at>KEEP||currentPage()===name)return;
+    var box=k.box;
+    if(!k.quiet){quietIds(box);k.quiet=true}
+    if(box.parentNode!==content.parentNode){
+      box.style.cssText='position:fixed;left:0;top:0;margin:0;box-sizing:border-box;pointer-events:none;z-index:1;transition:none;transform:'+AWAY;
+      content.parentNode.insertBefore(box,content.nextSibling);
+    }
+    var r=content.getBoundingClientRect();
+    box.style.width=r.width+'px';box.style.left='0px';box.style.top='0px';box.style.transform='none';
+    var o=box.getBoundingClientRect(); // lays it out now, in the quiet moment, instead of when you swipe
+    k.dx=r.left-(g&&g.shown||0)-o.left;k.dy=k.top-o.top;k.w=r.width;
+    box.style.left=k.dx+'px';box.style.top=k.dy+'px';
+    if(!(g&&g.peek&&g.peek.box===box))box.style.transform=AWAY;
+    parked[name]=k;
+  }
+  function unpark(name){
+    var k=parked[name];delete parked[name];
+    if(k&&k.box.parentNode)k.box.parentNode.removeChild(k.box);
+  }
+  function unparkAll(except){Object.keys(parked).forEach(function(name){if(!except||except.indexOf(name)<0)unpark(name)})}
+  window.addEventListener('resize',function(){if(!g)unparkAll()});
+
+  // Show the kept screen beside the real one, exactly where it will be once that tab opens.
   function showPeek(g,dir){
     var name=g.order[g.at+dir],k=name&&kept[name];
     if(!k||Date.now()-k.at>KEEP)return null;
-    var box=k.box,content=g.content,r=content.getBoundingClientRect(),left=r.left-(g.shown||0);
-    // handig.js brings you back to where you were on that tab (within 15 minutes, the same as KEEP), so it lands right here.
-    var top=k.top;
-    box.style.cssText='position:fixed;left:0;top:0;margin:0;box-sizing:border-box;width:'+r.width+'px;pointer-events:none;z-index:1;transition:none;transform:none;will-change:transform';
-    if(box.parentNode!==content.parentNode||box.previousSibling!==content)content.parentNode.insertBefore(box,content.nextSibling);
-    var o=box.getBoundingClientRect();
-    box.style.left=(left-o.left)+'px';box.style.top=(top-o.top)+'px';
+    if(!parked[name]||k.w!==g.cw)park(name); // not parked yet (or the screen turned): place it now
+    if(!parked[name])return null;
+    var box=k.box;
+    box.style.willChange='transform';box.dataset.bkShown='1';
     return {box:box,dir:dir,name:name};
   }
-  function hidePeek(p){if(p&&p.box.parentNode)p.box.parentNode.removeChild(p.box)}
+  function hidePeek(p){
+    if(!p)return;
+    var box=p.box;
+    box.style.transition='none';box.style.transform=AWAY;box.style.willChange='';delete box.dataset.bkShown;
+  }
 
   var g=null,gen=0; // gen: a later swipe owns the screen, so an older swipe's timer must not reset it
   function place(s,dx,ms,ease){
@@ -156,7 +250,7 @@
     var order=tabs(),now=currentPage(),at=order.indexOf(now);
     if(at<0)return; // only on the four tab screens themselves, not on pages opened from the menu
     var ts=e.timeStamp||Date.now();
-    g={content:content,target:e.target,x:t.clientX,y:t.clientY,dx:0,axis:null,order:order,at:at,samples:[[ts,t.clientX]],peek:null};
+    g={content:content,target:e.target,x:t.clientX,y:t.clientY,dx:0,axis:null,order:order,at:at,samples:[[ts,t.clientX]],peek:null,w:w};
   },{capture:true,passive:true});
 
   document.addEventListener('touchmove',function(e){
@@ -170,7 +264,8 @@
       var row=g.target.closest('.mobile-card-row');
       if(row&&row.classList.contains('bk-swiping')){g=null;return}
       if(sideScroller(g.target,g.content)){g=null;return}
-      g.axis='x';gen++;g.content.classList.add('bk-paging');g.content.style.willChange='transform';
+      g.axis='x';gen++;g.cw=g.content.getBoundingClientRect().width; // read before anything is written: no extra layout
+      g.content.classList.add('bk-paging');g.content.style.willChange='transform';
       g.x=t.clientX; // start from here, so the screen does not jump by the few pixels it took to decide
       mx=0;
     }
@@ -220,7 +315,7 @@
       // Render the real tab while the kept copy still covers it, then swap in the same frame: nothing moves.
       content.style.transition='none';content.style.transform='translate3d(0,0,0)';
       if(typeof window.navigate==='function')window.navigate(target);
-      hidePeek(peek);
+      if(peek)unpark(peek.name); // that tab is the real screen now
       if(peek||reduced.matches){clearShift(content);return}
       // No kept copy (first visit of that tab): the new screen slides the rest of the way in.
       content.style.transform='translate3d('+(dir*w*.35)+'px,0,0)';

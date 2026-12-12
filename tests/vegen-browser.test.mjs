@@ -74,6 +74,18 @@ try{
     const {context,page}=await openApp();
     assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('boekuna-vegen')),true);
     assert.equal(await now(page),'dashboard');
+    // Dubbel gecheckt (2026-12-12): Inkomsten, never opened yet, already waits beside the overview in its finished phone look
+    // (calm rows with small cents, like the real tab), so the first swipe there does not end with the screen jumping.
+    await page.waitForFunction(()=>document.querySelector('#content.bk-peek[data-page="invoices"]'),null,{timeout:6000});
+    const ready=await page.evaluate(()=>{
+      const box=document.querySelector('#content.bk-peek[data-page="invoices"]'),real=document.querySelector('#content:not(.bk-peek)');
+      return {rows:box.querySelectorAll('.mobile-card-list .mobile-card-row').length,cents:box.querySelectorAll('.mobile-card-row .mobile-card-value .amount-cents').length,
+        realPage:real.dataset.page,realHero:!!real.querySelector('.r1d-hero'),realEnter:real.classList.contains('motion-enter'),offScreen:box.getBoundingClientRect().right<=0};
+    });
+    assert.ok(ready.rows>=1&&ready.cents>=1,'the waiting Inkomsten has the finished phone rows: '+JSON.stringify(ready));
+    assert.equal(ready.realPage,'dashboard','the screen you are on is untouched');
+    assert.equal(ready.realHero,true);
+    assert.equal(ready.offScreen,true,'parked off screen until you swipe');
     // Right on the first tab: nothing before it, the screen springs back.
     await swipe(page,'#content',200,160);
     assert.equal(await now(page),'dashboard');
@@ -89,7 +101,7 @@ try{
         const fire=(tt,x)=>{const touch=new Touch({identifier:7,target:el,clientX:x,clientY:y});el.dispatchEvent(new TouchEvent(tt,{bubbles:true,cancelable:true,touches:tt==='touchend'?[]:[touch],targetTouches:tt==='touchend'?[]:[touch],changedTouches:[touch]}))};
         fire('touchstart',100);
         for(const x of [112,140,180,220]){await new Promise(r=>setTimeout(r,16));fire('touchmove',x)}
-        const all=[...document.querySelectorAll('#content')],peek=all.find(n=>n.classList.contains('bk-peek'));
+        const all=[...document.querySelectorAll('#content:not(.bk-peek),#content.bk-peek[data-bk-shown]')],peek=all.find(n=>n.classList.contains('bk-peek'));
         const out={count:all.length,real:getComputedStyle(el).transform,peekPage:peek?.dataset.page||'',peekLeft:peek?Math.round(peek.getBoundingClientRect().left):null,inert:peek?.hasAttribute('inert')};
         await new Promise(r=>setTimeout(r,16));fire('touchend',220);
         return out;
@@ -101,7 +113,9 @@ try{
       assert.equal(held.peekLeft,108-390,'the overview sits right next to it');
       await page.waitForTimeout(450);
       assert.equal(await now(page),'dashboard','let go while still moving: the move finishes');
-      assert.equal(await page.evaluate(()=>document.querySelectorAll('#content').length),1,'the kept copy is gone once the real tab is there');
+      assert.equal(await page.evaluate(()=>document.querySelectorAll('#content:not(.bk-peek),#content[data-bk-shown]').length),1,'the kept copy is gone once the real tab is there');
+      // The tabs beside you wait parked off screen (2026-12-12): not clickable, no ids the real page could find.
+      assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#content.bk-peek')].every(n=>n.hasAttribute('inert')&&!n.querySelector('[id]')&&n.getBoundingClientRect().right<=0)),true,'parked tabs are inert, off screen and without ids');
       assert.equal(await page.evaluate(()=>document.getElementById('content').style.transform),'');
       assert.equal(await page.evaluate(()=>document.getElementById('content').classList.contains('motion-enter')),false,'no second slide-in after a swipe');
       await swipe(page,'#content',300,-160);
@@ -140,7 +154,7 @@ try{
         const fire=(tt,x)=>{const touch=new Touch({identifier:8,target:el,clientX:x,clientY:y});el.dispatchEvent(new TouchEvent(tt,{bubbles:true,cancelable:true,touches:tt==='touchend'?[]:[touch],targetTouches:tt==='touchend'?[]:[touch],changedTouches:[touch]}))};
         fire('touchstart',300);
         for(const x of [288,270,250,230]){await new Promise(r=>setTimeout(r,16));fire('touchmove',x)}
-        const peek=[...document.querySelectorAll('#content')].find(n=>n.classList.contains('bk-peek'));
+        const peek=document.querySelector('#content.bk-peek[data-bk-shown]');
         const out=peek?peek.dataset.page+':'+(peek.querySelector('.r1d-hero')?'band':'')+':'+(peek.textContent.includes('Bonnen')?'title':''):'';
         await new Promise(r=>setTimeout(r,200));fire('touchend',230);
         return out;

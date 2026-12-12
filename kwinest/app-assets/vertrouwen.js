@@ -308,12 +308,14 @@
         }
       }
       if(selecting)paintPicks();
-    }else if(selecting)stopSelect();
+    }else if(selecting&&!window.__boekunaPeekRender)stopSelect();
   }
   var queued=false;
   function schedule(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;try{decorate()}catch(e){console.warn('vertrouwen',e)}})}
   function watch(){var c=document.getElementById('content');if(!c){setTimeout(watch,300);return}new MutationObserver(schedule).observe(c,{childList:true,subtree:true});schedule()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
+  // vegen.js finishes the tab beside you in #content between two frames: add the small blocks right away, not a frame later.
+  document.addEventListener('boekuna-peek-render',function(){try{decorate()}catch(e){}});
 
   window.BoekunaVertrouwen={cancel:cancel,cancelGo:cancelGo,applyCategory:applyCategory,applyVat:applyVat,startSelect:startSelect,stopSelect:stopSelect,vatChecks:vatChecks,extraItems:extraItems,picked:function(){return picked.slice()}};
 })();

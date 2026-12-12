@@ -245,6 +245,8 @@
   }
 
   function onRender(content){
+    // vegen.js finishing the tab beside you in #content for a moment (never painted): not a new screen.
+    try{if(window.__boekunaPeekRender)return}catch(e){}
     var now=currentPage();
     var entered=now!==lastPage;
     var from=lastPage;
@@ -329,6 +331,8 @@
     // One sheet replaced by the next in the same tap (Nieuw > Factuur, a step of a form): the new one is just there, no second slide.
     if(records&&records.some(function(r){return r.removedNodes.length})){modal.classList.add('motion-sheet-swap');var bd=modal.closest('.modal-backdrop');if(bd)bd.classList.add('motion-sheet-swap');return}
     if(!lastTap||Date.now()-lastTap.time>900||reduced.matches)return;
+    // On a phone a sheet slides up from below, so where the row was does not matter: no need to measure the new sheet (2026-12-12).
+    if(phone.matches&&isSheet(modal)){lastTap=null;return}
     var m=modal.getBoundingClientRect(),r=lastTap.rect;lastTap=null;
     modal.style.transformOrigin=Math.round(r.left+r.width/2-m.left)+'px '+Math.round(r.top+r.height/2-m.top)+'px';
     modal.classList.add('motion-from-row');
