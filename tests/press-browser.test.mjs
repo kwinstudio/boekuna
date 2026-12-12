@@ -70,6 +70,9 @@ try{
   await pointer(button,'pointerdown');
   await page.waitForTimeout(160);
   assert.equal(await button.evaluate(e=>e.classList.contains('is-pressed')),true);
+  // The sink is a 70 ms animation; on a busy CI runner WebKit can paint its first frames after load late, so give the
+  // animation up to a second to show instead of reading it at one fixed moment.
+  await button.evaluate(e=>new Promise(r=>{const t0=performance.now();(function f(){if(Number(getComputedStyle(e).scale)<1||performance.now()-t0>1000)return r();requestAnimationFrame(f)})()}));
   const down=Number(await scaleOf(button));
   assert.ok(down>0.9&&down<1,'Pressed button sinks a little: '+down);
   assert.match(await button.evaluate(e=>getComputedStyle(e).filter),/brightness/);

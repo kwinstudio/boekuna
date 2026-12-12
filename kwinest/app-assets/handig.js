@@ -651,8 +651,9 @@
     return null;
   }
   function applyVatMode(scope){
+    // Not in the tab waiting beside you (vegen.js): it was finished as the real screen and keeps its cents.
     var on=exVatMode(),money=app('money');if(!money)return;
-    [].forEach.call((scope||document).querySelectorAll('#content .mobile-card-row[data-bk-invoice] .mobile-card-value,#content .mobile-card-row[data-bk-expense] .mobile-card-value'),function(v){
+    [].forEach.call((scope||document).querySelectorAll('#content:not(.bk-peek) .mobile-card-row[data-bk-invoice] .mobile-card-value,#content:not(.bk-peek) .mobile-card-row[data-bk-expense] .mobile-card-value'),function(v){
       if(!v.dataset.bkGross)v.dataset.bkGross=v.innerHTML;
       if(on){var net=rowNet(v.closest('.mobile-card-row'));if(net==null)return;v.innerHTML=money(net).replace(/,(\d{2})$/,'<span class="amount-cents">,$1</span>')+'<small class="bk-exvat">excl.</small>'}
       else v.innerHTML=v.dataset.bkGross;

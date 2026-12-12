@@ -33,9 +33,16 @@
   }
   function zoomableOnScreen(){return !!document.querySelector('#modalRoot '+ZOOMABLE.split(',').join(',#modalRoot '))}
 
+  // Switching pinch zoom on or off makes the phone restyle the whole page (touch-action sits on body), which held up the first
+  // frame of a sheet sliding in or out by up to 0.1 s (2026-12-12). With the motion layer on, that waits until the slide is done.
+  var zoomTimer=0;
   function sync(){
     if(modalOpen())lockScroll();else unlockScroll();
-    setZoomAllowed(zoomableOnScreen());
+    clearTimeout(zoomTimer);
+    var want=zoomableOnScreen();
+    if(want===zoomAllowed)return;
+    if(root.classList.contains('boekuna-motion'))zoomTimer=setTimeout(function(){setZoomAllowed(zoomableOnScreen())},340);
+    else setZoomAllowed(want);
   }
 
   function install(){

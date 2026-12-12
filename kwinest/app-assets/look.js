@@ -233,7 +233,11 @@
     if(!phone.matches)return;
     root.querySelectorAll('.boekuna-a4-preview:not([data-fold])').forEach(function(preview){
       preview.dataset.fold='1';
-      if(preview.scrollHeight<=320)return;
+      // The A4 pages were just sized (mobile-polish-round-2.js sets their height), so add those up instead of measuring the
+      // whole sheet once more while it opens (2026-12-12: opening an invoice waited on that).
+      var shells=preview.querySelectorAll('.boekuna-a4-shell'),tall=0;
+      for(var i=0;i<shells.length;i++)tall+=parseFloat(shells[i].style.height)||0;
+      if((tall?tall:preview.scrollHeight)<=320)return;
       preview.classList.add('is-collapsed');
       var toggle=document.createElement('button');
       toggle.type='button';toggle.className='a4-expand';toggle.textContent='Hele factuur bekijken';
