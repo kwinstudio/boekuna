@@ -1,6 +1,6 @@
 // Desktop in de stijl van de telefoon (Kwin 2026-10-28, keuze A): the deep green band runs behind the top bar and the
 // page title down to the middle of the first row of numbers; title white, Nieuw and the period white pills, blocks white
-// with 24px corners. Phone widths keep their own look (no band variable set there).
+// with 20px corners (strak.css 2026-12-12). Phone widths keep their own look (no band variable set there).
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -62,7 +62,7 @@ try{
       assert.equal(l.h1,'rgb(255, 255, 255)','Title white on the band: '+label);
       assert.equal(l.nieuw,theme?'rgba(255, 255, 255, 0.24)':'rgb(255, 255, 255)','Nieuw is a white pill (bright glass in Donker): '+label);
       assert.equal(l.topbar,'rgba(0, 0, 0, 0)','Top bar sits on the band: '+label);
-      assert.equal(l.card,'24px','Blocks have 24px corners: '+label);
+      assert.equal(l.card,'20px','Blocks have 20px corners (strak.css, one card radius): '+label);
       assert.equal(l.content,'rgba(0, 0, 0, 0)','Content lets the band show: '+label);
     }
     // Settings has no numbers: the band ends under the title and the menu starts below it.

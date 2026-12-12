@@ -249,9 +249,9 @@ try{
         profitLegend:getComputedStyle(document.querySelector('.dashboard-chart-card .chart-legend .legend-dot.profit')).backgroundColor
       }));
       assert.deepEqual(dashboardChartColours,{
-        sales:'rgb(99, 212, 113)',costs:'rgb(229, 83, 75)',profit:'rgb(59, 130, 246)',
-        salesLegend:'rgb(99, 212, 113)',costsLegend:'rgb(229, 83, 75)',profitLegend:'rgb(59, 130, 246)'
-      },browserName+' dashboard chart must use green for omzet, red for kosten and blue for winst');
+        sales:'rgb(10, 10, 10)',costs:'rgb(199, 199, 204)',profit:'rgb(110, 110, 115)',
+        salesLegend:'rgb(10, 10, 10)',costsLegend:'rgb(199, 199, 204)',profitLegend:'rgb(110, 110, 115)'
+      },browserName+' dashboard chart uses the strak.css series: ink omzet, light grey kosten, mid grey winst');
       assert.deepEqual(await page.locator('.dashboard-summary-title').allTextContents(),['Administratie','Vraag Boekuna','Nieuwe factuur']);
       await noOverflow(page,browserName+' desktop dashboard');
       await axe(page,browserName+' desktop dashboard');
@@ -384,14 +384,14 @@ try{
             profitLegend:getComputedStyle(document.querySelector('.report-result-card .chart-legend .legend-dot.profit')).backgroundColor
           }));
           assert.deepEqual(reportChartColours,{
-            sales:'rgb(99, 212, 113)',costs:'rgb(229, 83, 75)',profit:'rgb(59, 130, 246)',
-            salesLegend:'rgb(99, 212, 113)',costsLegend:'rgb(229, 83, 75)',profitLegend:'rgb(59, 130, 246)'
-          },browserName+' reports chart must use green for omzet, red for kosten and blue for winst');
+            sales:'rgb(10, 10, 10)',costs:'rgb(199, 199, 204)',profit:'rgb(110, 110, 115)',
+            salesLegend:'rgb(10, 10, 10)',costsLegend:'rgb(199, 199, 204)',profitLegend:'rgb(110, 110, 115)'
+          },browserName+' reports chart uses the strak.css series: ink omzet, light grey kosten, mid grey winst');
           const categoryCostColours=await page.locator('.category-row .progress span').evaluateAll(nodes=>nodes.filter(el=>!el.closest('.report-customers-card')).map(el=>getComputedStyle(el).backgroundColor));
-          // Omzet per klant is omzet, so green; the cost categories stay red.
+          // strak.css (2026-12-12): omzet per klant is ink, the cost categories use the kosten grey.
           assert.ok(categoryCostColours.length>0,browserName+' reports category costs must render a progress bar');
           for(const colour of categoryCostColours){
-            assert.equal(colour,'rgb(229, 83, 75)',browserName+' reports category cost progress must use the kosten colour');
+            assert.equal(colour,'rgb(199, 199, 204)',browserName+' reports category cost progress must use the kosten colour');
             assert.ok(!['rgb(99, 212, 113)','rgb(37, 99, 235)','rgb(180, 83, 9)','rgb(194, 54, 43)'].includes(colour),browserName+' reports category cost progress must not use brand or semantic status colours');
           }
         }
