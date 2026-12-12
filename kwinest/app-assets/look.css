@@ -639,7 +639,7 @@ html[data-theme="dark"] body #mainApp#mainApp .list-filter-chip>span{color:#AEB8
 /* 18. Kwin 2026-10-10: the same look, calmer and neater on white (phone). Fewer boxes, lines and capitals;
    the tiles keep their small charts. Colours come from the --calm-* tokens so dark mode stays dark. */
 @media(max-width:820px){
-  :root{--calm-surface:#FFFFFF;--calm-line:#ECEEF0;--calm-hair:#EEF0F2;--calm-soft:#F2F3F5;--calm-ink:#1B1F23;--calm-muted:#667179;--calm-label:#5E6870;--calm-green:#2F7D3B;--calm-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1F23' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+  :root{--calm-surface:#FFFFFF;--calm-line:#ECEEF0;--calm-hair:#EEF0F2;--calm-soft:#F5F5F7;--calm-ink:#1B1F23;--calm-muted:#667179;--calm-label:#5E6870;--calm-green:#2F7D3B;--calm-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1F23' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
   html[data-theme="dark"]{--calm-surface:var(--dk-surface,#1A1F23);--calm-line:var(--dk-line,#2E363C);--calm-hair:var(--dk-line,#2E363C);--calm-soft:var(--dk-raised,#21272C);--calm-ink:var(--dk-ink,#E9EDEF);--calm-muted:var(--dk-faint,#8C979F);--calm-label:var(--dk-muted,#A7B1B8);--calm-green:var(--dk-green-ink,#7FE08B);--calm-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9EDEF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 
   /* White page (the light theme only; dark stays charcoal) and no line under the top bar. */
@@ -1222,7 +1222,7 @@ html[data-theme="dark"] #authRoot .auth-form .auth-field input{background:#20232
 .trip-route-chip strong{font-weight:700}
 .trip-route-chip span{color:#6B7280;font-size:12px}
 .trip-route-chip:active{background:#EAF7EC;border-color:#63D471}
-html[data-theme="dark"] .trip-route-chip{background:#1A1D21;border-color:#2B3036;color:#F3F4F6}
+html[data-theme="dark"] .trip-route-chip{background:#1A1D21;border-color:#2B3036;color:#F5F5F7}
 html[data-theme="dark"] .trip-route-chip:active{background:#16301D;color:#7FDB8B}
 }
 
@@ -1255,7 +1255,7 @@ html[data-theme="dark"] #mainApp input[type="search"]::-webkit-search-cancel-but
   /* Bank sheet: the amount sits next to the date, so a long description never splits it. */
   #modalRoot .bank-sheet-amount{color:var(--calm-ink,#1B1F23);font-weight:700}
   #modalRoot .bank-sheet-amount.in{color:#2F7D3B}
-  html[data-theme="dark"] #modalRoot .bank-sheet-amount{color:#F3F4F6}
+  html[data-theme="dark"] #modalRoot .bank-sheet-amount{color:#F5F5F7}
   html[data-theme="dark"] #modalRoot .bank-sheet-amount.in{color:#7FDB8B}
 
   /* 23. Rustiger A (Kwin 2026-10-22): every phone page is title, one blue block, search, chips, then calm rows with a status dot. */
@@ -1317,7 +1317,7 @@ html[data-theme="dark"] #mainApp input[type="search"]::-webkit-search-cancel-but
   html body #mainApp#mainApp #content .list-chip-select.is-on{background-color:#E3F4E6!important;color:#1F7A33!important;font-weight:600!important}
   html[data-theme="dark"] body #mainApp#mainApp #content .list-chip-select.is-on{background-color:#1E3324!important;color:#7FDB8B!important}
   html body #mainApp#mainApp #content :is(.list-toolbar-quick .filter-btn.active,.list-chip-row .filter-btn.active){background-color:var(--calm-ink)!important;color:var(--calm-surface)!important;font-weight:600!important}
-  html[data-theme="dark"] body #mainApp#mainApp #content :is(.list-toolbar-quick .filter-btn.active,.list-chip-row .filter-btn.active){background-color:#3A444C!important;color:#F3F4F6!important}
+  html[data-theme="dark"] body #mainApp#mainApp #content :is(.list-toolbar-quick .filter-btn.active,.list-chip-row .filter-btn.active){background-color:#3A444C!important;color:#F5F5F7!important}
 }
 /* Release audit C-13: a half-filled new invoice that was closed is offered back once. */
 #modalRoot .unsaved-invoice-offer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid #E4E7EA;border-radius:14px;background:#F7F8F9}
@@ -1326,7 +1326,7 @@ html[data-theme="dark"] #mainApp input[type="search"]::-webkit-search-cancel-but
 #modalRoot .unsaved-invoice-offer span{font-size:13px;color:var(--calm-muted,#667179);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #modalRoot .unsaved-invoice-actions{display:flex;gap:8px;margin-left:auto}
 html[data-theme="dark"] #modalRoot .unsaved-invoice-offer{border-color:#2B3036;background:#1A1D21}
-html[data-theme="dark"] #modalRoot .unsaved-invoice-offer strong{color:#F3F4F6}
+html[data-theme="dark"] #modalRoot .unsaved-invoice-offer strong{color:#F5F5F7}
 
 /* Kwin 2026-10-22 (concurrenten, m1): days left for the btw return next to Btw in the menu. */
 #mainApp .nav-item .vat-due-badge{margin-left:auto;padding:2px 8px;border-radius:999px;background:#FDECEA;color:#B42318;font-size:12px;font-weight:700;white-space:nowrap}
@@ -1484,7 +1484,7 @@ html[data-theme="dark"] .help-search-box input{background:var(--dk-raised,#21272
   html body #mainApp#mainApp #content .r1d-page .r1d-period .btn svg{color:#fff!important;stroke:currentColor}
   html body #mainApp#mainApp #content>.r1d-hero+.product-page-shell{height:0!important;margin:0!important;overflow:hidden!important}
   /* Kwin 2026-10-23 ("dit lijkt er niet op"): closer to his R1D pick. Grey page, white cards that start on the green, small grey cents, one pill for trend and period, and a top bar that scrolls away with the band. */
-  html:has(#content:where(:not(.bk-peek))>.r1d-hero:not(.r1d-page)) body,html body #mainApp#mainApp:has(#content:where(:not(.bk-peek))>.r1d-hero:not(.r1d-page)) :is(.main,#content){background:#F2F3F5!important}
+  html:has(#content:where(:not(.bk-peek))>.r1d-hero:not(.r1d-page)) body,html body #mainApp#mainApp:has(#content:where(:not(.bk-peek))>.r1d-hero:not(.r1d-page)) :is(.main,#content){background:#F5F5F7!important}
   html body #mainApp#mainApp #content>.r1d-hero:not(.r1d-page){position:relative;overflow:visible;overflow-x:clip;padding-bottom:22px}
   html body #mainApp#mainApp #content>.r1d-hero:not(.r1d-page)::after{content:"";position:absolute;left:0;right:0;top:100%;height:52px;background:var(--r1d-bottom);pointer-events:none}
   html body #mainApp#mainApp #content .r1d-bento{z-index:1}
@@ -1587,7 +1587,7 @@ html[data-theme="dark"] .help-search-box input{background:var(--dk-raised,#21272
   html body #mainApp#mainApp #content .r1d-custom-btn:active{transform:scale(.97);background:var(--calm-soft)}
   /* The Widgets sheet: nearly full height, close top-left, live previews in two columns. */
   html body #modalRoot#modalRoot .modal-backdrop.widget-sheet-backdrop{align-items:flex-end!important;padding:0!important;background:rgba(10,14,12,.5)!important}
-  html body #modalRoot#modalRoot .modal.widget-sheet{outline:none;display:flex;flex-direction:column;width:100%!important;max-width:none!important;border:0!important;border-radius:28px 28px 0 0!important;background:#F2F3F5!important;box-shadow:0 -12px 40px rgba(0,0,0,.18)!important}
+  html body #modalRoot#modalRoot .modal.widget-sheet{outline:none;display:flex;flex-direction:column;width:100%!important;max-width:none!important;border:0!important;border-radius:28px 28px 0 0!important;background:#F5F5F7!important;box-shadow:0 -12px 40px rgba(0,0,0,.18)!important}
   html body #modalRoot#modalRoot .modal.widget-sheet{height:calc(var(--mobile-viewport-height,100dvh) - 56px);max-height:none!important}
   html body #modalRoot#modalRoot .widget-sheet .modal-head{flex-direction:row-reverse;justify-content:flex-end;gap:12px;padding:16px 18px 6px!important;border:0!important;background:transparent!important}
   html body #modalRoot#modalRoot .widget-sheet .modal-head h3{font-size:26px!important;font-weight:750!important;letter-spacing:-.03em!important}
@@ -1657,7 +1657,7 @@ html[data-theme="dark"] .help-search-box input{background:var(--dk-raised,#21272
    fixed behind the page; on it text is white, search and filters are glass pills like the period pill, content sits in
    white blocks like the widgets; every sheet looks like the Widgets sheet; Factuur bekijken and the menu open on the colour. */
 @media (max-width:820px){
-  :root{--r1d-canvas:linear-gradient(180deg,var(--r1d-top) 0%,var(--r1d-bottom) 45%,color-mix(in srgb,var(--r1d-bottom) 50%,var(--r1d-top)) 100%);--r1d-glass:rgba(255,255,255,.14);--r1d-on:#fff;--r1d-on-soft:rgba(255,255,255,.76);--r1d-sheet:#F2F3F5}
+  :root{--r1d-canvas:linear-gradient(180deg,var(--r1d-top) 0%,var(--r1d-bottom) 45%,color-mix(in srgb,var(--r1d-bottom) 50%,var(--r1d-top)) 100%);--r1d-glass:rgba(255,255,255,.14);--r1d-on:#fff;--r1d-on-soft:rgba(255,255,255,.76);--r1d-sheet:#F5F5F7}
   html[data-theme="dark"]{--r1d-sheet:var(--calm-bg,#0F1214)}
   /* 1. The colour (or Sfeer photo) is the whole screen, fixed behind everything; the page scrolls over it. */
   html:has(#mainApp:not(.hidden)){background:var(--r1d-top)!important}
@@ -1818,7 +1818,7 @@ html[data-theme="dark"] .help-search-box input{background:var(--dk-raised,#21272
     --r1d-canvas:var(--c-canvas);--r1d-on:var(--c-ink);--r1d-on-soft:var(--c-soft);--r1d-glass:var(--c-pill);--r1d-sheet:#F5F5F7;--r1d-bar:rgba(255,255,255,.9);--r1d-strip:#0A0A0A}
   html[data-theme="dark"]{--r1d-top:#000000;--r1d-bottom:#000000;--c-glow:#2C2C2E;--c-canvas:#111111;--c-ink:#F5F5F7;--c-soft:#A1A1A6;--c-pill:#1C1C1E;--c-pill-line:#2C2C2E;--r1d-sheet:var(--calm-bg,#0F1214);--r1d-bar:rgba(24,28,26,.9)}
   /* The page itself is the light colour (the top strip of the iPhone stays ink like the band). */
-  html:root:root:has(#mainApp:not(.hidden)):has(#content) body:has(#mainApp:not(.hidden)){background:var(--c-canvas)!important;min-height:100vh}
+  html:root:root:has(#mainApp:not(.hidden)):has(#content) body:has(#mainApp:not(.hidden)){background:var(--c-canvas)!important;min-height:100vh;min-height:100svh}
   /* The band: ink with a green glow, round at the bottom; the top bar above it is the same ink. */
   /* Kwin 2026-11-05: the glow runs on behind the menu and search buttons, so the top is one piece. The band reaches up under
      the see-through top bar (its height comes from look.js); once you scroll, the bar turns ink (klopt.js bk-compact). */
