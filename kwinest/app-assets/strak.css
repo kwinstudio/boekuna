@@ -106,8 +106,12 @@ html body #mainApp#mainApp#mainApp#mainApp #content :is(.report-bar.omzet,.chart
   html body #mainApp#mainApp#mainApp#mainApp #content .mobile-card-side :is(.status-dot,.mobile-card-dot,.dot){display:none!important}
 
   /* ---------- Less on the overview ---------- */
-  /* "Je bonnen zijn bij" only shows when there is something to do. */
-  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear{display:none!important}
+  /* "Je bonnen zijn bij": when nothing needs you it is no longer a block, just a quiet line on the page
+     (it keeps "Vast moment kiezen" and the clean-slate words). A block only when there is something to do. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear.is-clear:not(.r1d-hero *){background:transparent!important;background-color:transparent!important;padding:4px 18px 0!important;min-height:0!important;gap:0!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear .gv-calm-icon{display:none!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear .gv-calm-copy strong{font-size:15px!important;font-weight:600!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear .gv-calm-copy>span{font-size:13px!important}
   /* The Widgets button is a quiet text link, not another block. */
   html body #mainApp#mainApp#mainApp#mainApp #content .r1d-custom-btn{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--s-grey)!important;font-size:13px!important}
   html body #mainApp#mainApp#mainApp#mainApp #content .r1d-custom-btn :is(svg,span){color:var(--s-grey)!important}
