@@ -182,3 +182,72 @@ html[data-theme="dark"]{--s-chart-2:#3A3A3C;--s-chart-3:#636366}
   /* Tile sub lines stay one line (13 px would wrap the Btw tile to three). */
   html body #mainApp#mainApp#mainApp#mainApp #content .dashboard-kpis .metric-sub{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%}
 }
+
+/* ---------- Round 2 (Kwin 2026-12-12 "echt alles, ook kleine functies, extra knoppen, extra opties"): sheets, forms, menu,
+   settings pages, widgets sheet, lists on the smaller pages. Same rules, every width. ---------- */
+/* Titles: a sheet or a settings page has one title, 28/700 ink. Headings that get focus for screen readers show no ring. */
+html body #modalRoot#modalRoot#modalRoot .modal:not(.invoice-page) :is(#modalTitle,.modal-head h2,.modal-head h3){font-size:28px!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-center [id^="settings-title-"]{font-size:28px!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--s-ink)!important;background:transparent!important;border:0!important}
+html body :is(#mainApp,#modalRoot) :is(h1,h2,h3)[tabindex="-1"]:focus{outline:none!important;box-shadow:none!important}
+/* Step titles inside a sheet: 17/600. */
+html body #modalRoot#modalRoot#modalRoot .modal :is(.mobile-invoice-step h2,.modal-body h2,.modal-body h3:not(#modalTitle)){font-size:17px!important;font-weight:600!important;color:var(--s-ink)!important}
+/* Labels and small headings in forms and sheets: 13/600 grey, sentence case. */
+html body :is(#modalRoot#modalRoot#modalRoot,#mainApp#mainApp#mainApp) :is(.field>label,.field label:not(.choice-chip):not(.settings-theme-option):not(.switch),legend,.mobile-flow-eyebrow,.section-label,.form-label){font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--s-grey)!important}
+/* Sub lines under rows in sheets: 13 grey (they were 10 to 12). */
+html body #modalRoot#modalRoot#modalRoot :is(.quick-action small,.quick-action-sub,.action-row small,.help){font-size:13px!important;font-weight:400!important;color:var(--s-grey)!important}
+/* Chips everywhere: 15/600; the chosen one is ink (not navy, not green). */
+html body :is(#modalRoot#modalRoot#modalRoot,#mainApp#mainApp#mainApp#mainApp) :is(.choice-chip,.expense-day-chip,.expense-category-chips button,.filter-btn){font-size:15px!important;font-weight:600!important;letter-spacing:0!important}
+html body :is(#modalRoot#modalRoot#modalRoot,#mainApp#mainApp#mainApp#mainApp) :is(.expense-day-chip.active,.expense-category-chips .active,.expense-category-chips [aria-pressed="true"],.choice-chip:has(input:checked)){background:var(--s-ink)!important;border-color:var(--s-ink)!important;color:var(--s-surface)!important}
+/* Links and secondary actions: ink, never green. Step bars ink on grey. */
+html body #modalRoot#modalRoot#modalRoot :is(.link-btn,.mobile-new-customer,.mobile-flow-action:not(.primary)){color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot :is(.mobile-new-customer,.mobile-flow-action) :is(svg,.icon){color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .mobile-invoice-progress span{font-size:13px!important;font-weight:600!important;border-top-color:var(--s-fill)!important}
+html body #modalRoot#modalRoot#modalRoot .mobile-invoice-progress span.active{border-top-color:var(--s-ink)!important;color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .modal svg[stroke="#2F7D3B"],html body #modalRoot#modalRoot#modalRoot .modal :is(.expense-photo-hint,.receipt-hint) :is(svg,.icon){color:var(--s-ink)!important;stroke:currentColor}
+/* Settings: the chosen Weergave is outlined in ink; its tick is ink. */
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-option{border-radius:var(--s-r-inner)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-option:has(input:checked){border-color:var(--s-ink)!important;box-shadow:inset 0 0 0 1px var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-option :is(strong,span){color:var(--s-ink)!important;font-size:15px!important;font-weight:600!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-option:has(input:checked) .settings-theme-copy strong::after{color:var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-swatch-light{background:linear-gradient(90deg,#FFFFFF 0 62%,#0A0A0A 62% 70%,#F5F5F7 70%)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-swatch-dark{background:linear-gradient(90deg,#1C1C1E 0 62%,#F5F5F7 62% 70%,#000000 70%)!important}
+/* Small pages' lists (Relaties, Diensten, Bank): letter headings grey, open amounts ink, late red. */
+html body #mainApp#mainApp#mainApp#mainApp #content .contact-letter-row td{font-size:13px!important;font-weight:600!important;color:var(--s-grey)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .phone-row-amount{font-size:16px!important;font-weight:600!important;color:var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .phone-row-amount.is-late{color:var(--s-bad)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content :is(.phone-row-sub,.phone-row-meta,td>span:not(.phone-row-amount):not(.badge)){font-weight:400!important}
+/* Menu: group names 13/600, items 16/600, the name card 16/600. */
+html body #sidebar#sidebar :is(.nav-group){font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+html body #sidebar#sidebar :is(.nav-item){font-size:16px!important;font-weight:600!important}
+html body #sidebar#sidebar .drawer-avatar{font-weight:600!important}
+html body #sidebar#sidebar .bookuna-wordmark small{font-size:13px!important;font-weight:400!important}
+/* Widgets sheet: the previews follow the tiles (no dots, ink/grey bars, ink numbers); "on" is an ink tick. */
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .calm-label::before{display:none!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .calm-label{font-size:13px!important;font-weight:600!important;color:var(--s-grey)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev :is(.calm-value,.r1d-tile.has-attention .calm-value){color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .r1d-bars i{background:var(--s-fill)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .r1d-bars i.is-now{background:var(--s-chart)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .r1d-meter{background:var(--s-fill)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .r1d-meter i{background:var(--s-chart)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wcard{border-radius:var(--s-r-card)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wcard.is-on .r1d-wtoggle{background:var(--s-ink)!important;color:var(--s-surface)!important}
+html body #modalRoot#modalRoot#modalRoot .party-avatar{background:var(--s-fill)!important;color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .party-avatar .party-initials{color:var(--s-ink)!important;font-weight:600!important}
+/* Sheet corners: 20 like every block; rows inside 12. */
+html body #modalRoot#modalRoot#modalRoot .modal :is(.card,.action-list,.quick-actions-list,.mobile-invoice-choice,.r1d-wcard){border-radius:var(--s-r-card)!important}
+/* "Heb je de bon?" in Kosten toevoegen: an ink icon in a plain block, no dashed green. */
+html body #modalRoot#modalRoot#modalRoot .expense-scan-instead{border:1px solid var(--s-line)!important;border-radius:var(--s-r-inner)!important;background:var(--s-surface)!important}
+html body #modalRoot#modalRoot#modalRoot .expense-scan-instead :is(svg,use){color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .expense-scan-instead strong{font-weight:600!important}
+html body #modalRoot#modalRoot#modalRoot .expense-scan-instead span>span{color:var(--s-grey)!important}
+/* Dark: a chosen chip or an "on" tick may not be a light block (theme rule), so it is graphite with a light edge. */
+html[data-theme="dark"] body :is(#modalRoot#modalRoot#modalRoot,#mainApp#mainApp#mainApp#mainApp) :is(.expense-day-chip.active,.expense-category-chips .active,.expense-category-chips [aria-pressed="true"],.choice-chip:has(input:checked)){background:#48484A!important;border-color:#8E8E93!important;color:#F5F5F7!important}
+html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot .mobile-invoice-progress span.active{border-top-color:#8E8E93!important}
+html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot .r1d-wcard.is-on .r1d-wtoggle{box-shadow:inset 0 0 0 1px #8E8E93!important}
+html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot .r1d-wcard.is-on .r1d-wtoggle{background:#3A3A3C!important;color:#F5F5F7!important;box-shadow:inset 0 0 0 1px #F5F5F7}
+/* Invoice form: "Nog controleren" sits on mist, not pale green; totals 15/600 and 16/700. */
+html body #modalRoot#modalRoot#modalRoot .invoice-check{background:var(--s-mist)!important;border-color:var(--s-line)!important;border-radius:var(--s-r-inner)!important}
+html body #modalRoot#modalRoot#modalRoot .invoice-check-head strong{font-size:15px!important;font-weight:600!important}
+html body #modalRoot#modalRoot#modalRoot .badge{font-size:13px!important;font-weight:600!important}
+html body #modalRoot#modalRoot#modalRoot :is(.invoice-totals,.totals) span{font-size:15px!important;font-weight:400!important}
+html body #modalRoot#modalRoot#modalRoot :is(.invoice-totals,.totals) strong{font-size:16px!important;font-weight:700!important}
