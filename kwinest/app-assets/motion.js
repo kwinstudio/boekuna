@@ -52,7 +52,7 @@
   // Totals count from where they were (zero the first time) to their real value, ending on the exact original text.
   function countTo(el,from){
     var parsed=parseAmount(el.textContent);
-    if(!parsed||reduced.matches)return;
+    if(!parsed||reduced.matches||root.classList.contains('bk-premium'))return;
     var target=parsed.value,start=performance.now(),duration=420,original=el.textContent;
     if(from===target||(from===0&&target===0))return;
     var look=window.boekunaLook;

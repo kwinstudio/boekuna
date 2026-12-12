@@ -1,0 +1,140 @@
+/* premium.css — the look of premium.js (Kwin 2026-12-12, "premium gevoel" round 1). Loaded after strak.css and only
+   active with html.bk-premium, so tests and screenshots keep the plain app. Stays inside the strak rules: ink, grey, line,
+   mist, white, one green; radii 20 / 12 / 999. Numbers are the points of the 50-point list; I = Instagram polish tips. */
+:root{--bk-float-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(0,0,0,.10);--bk-dot:#3DDC84}
+html[data-theme="dark"]{--bk-float-shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.6)}
+
+/* ---------- 12. Every number in a column: same-width figures everywhere ---------- */
+html.bk-premium :is(#mainApp,#modalRoot){font-variant-numeric:tabular-nums}
+/* I1. Codes you read out or copy (IBAN, invoice and order numbers): a zero you never mistake for an O. */
+html.bk-premium :is(#mainApp,#modalRoot) :is(.iban,.iban-blocks,[data-iban],.invoice-number,.doc-number,.mobile-card-metadata,input[name="iban"],input[name="number"],#invoiceNumber){font-variant-numeric:tabular-nums slashed-zero}
+
+/* ---------- 11. One icon set, one line weight ---------- */
+html.bk-premium :is(#mainApp,#modalRoot) svg.icon{stroke-width:1.75}
+
+/* ---------- 25 + 26. Filled icon on the active tab; the dot marks a chosen option ---------- */
+html.bk-premium body #mobileBottomNav .mobile-bottom-nav-item.active svg.icon{stroke-width:1.75}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content :is(.chip,.filter-chip,.list-chip,[class*="chip"])[aria-pressed="true"]::before,
+html.bk-premium body #modalRoot#modalRoot#modalRoot :is(.period-seg-btn,.chip,[class*="option"])[aria-pressed="true"]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bk-dot);margin-right:7px;vertical-align:.18em}
+
+/* ---------- 24. Shadow only on what floats ---------- */
+html.bk-premium body #mobileBottomNav#mobileBottomNav{box-shadow:var(--bk-float-shadow)!important}
+html.bk-premium body #modalRoot#modalRoot .modal{box-shadow:var(--bk-float-shadow)!important}
+
+/* ---------- 1 + 5. Logos and photos fade in on a grey shape; nothing jumps ---------- */
+html.bk-premium .party-avatar img{opacity:0;transition:opacity .22s ease}
+html.bk-premium .party-avatar.has-logo img{opacity:1}
+html.bk-premium :is(.doc-thumb,.document-viewer,.receipt-photo){background-color:var(--s-fill,#F0F0F2)}
+html.bk-premium img.bk-img-wait{opacity:0}
+html.bk-premium :is(.document-viewer,.doc-thumb,.receipt-photo) img{transition:opacity .25s ease}
+html.bk-premium .document-viewer:has(img.bk-img-wait){min-height:280px;animation:bk-pulse 1.4s ease-in-out infinite}
+@keyframes bk-pulse{50%{opacity:.6}}
+
+/* ---------- 16. Digits roll ---------- */
+html.bk-premium .bk-odo{display:inline-block;position:relative;overflow:hidden;vertical-align:top;height:1.15em;line-height:1.15}
+html.bk-premium .bk-odo-ghost{visibility:hidden}
+html.bk-premium .bk-odo-col{position:absolute;left:0;top:0;display:flex;flex-direction:column;animation:bk-roll .55s cubic-bezier(.2,.8,.2,1) var(--d,0ms) both}
+html.bk-premium .bk-odo.is-down .bk-odo-col{flex-direction:column-reverse;animation-name:bk-roll-down}
+@keyframes bk-roll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes bk-roll-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+
+/* ---------- 39. Hidden amounts ---------- */
+html.bk-premium .bk-eye-btn svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+html.bk-premium.bk-hide-amounts #content .bk-money{filter:blur(9px);user-select:none;transition:filter .2s ease}
+html.bk-premium.bk-hide-amounts #content :is(.r1d-hero,.kpi-hero) .bk-money{filter:blur(14px)}
+
+/* ---------- 10. Empty list: a fine line drawing above the one button ---------- */
+html.bk-premium #content .empty svg.bk-drawn{width:88px;height:88px;margin:0 auto 12px;display:block;fill:none;stroke:var(--s-ink,#0A0A0A);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+html.bk-premium #content .empty svg.bk-drawn .bk-dot{fill:var(--bk-dot);stroke:none}
+
+/* ---------- 9. Five rows per block on the overview ---------- */
+html.bk-premium #content .r1d-recent-row.bk-over{display:none!important}
+
+/* ---------- 29. Member card ---------- */
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .settings-profile-card.bk-member-card{background:#0A0A0A!important;color:#fff!important;display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:14px 14px;padding:20px!important;min-height:150px;align-content:space-between}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card .settings-profile-avatar{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card .settings-profile-text strong{color:#fff!important}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card .settings-profile-text span{color:#A1A1A6!important}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card::after{display:none!important}
+html.bk-premium .bk-member{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+html.bk-premium .bk-member-mark{font-weight:600;font-size:17px;letter-spacing:-.03em;color:#fff}
+html.bk-premium .bk-member-mark i{color:var(--bk-dot);font-style:normal}
+html.bk-premium .bk-member-line{font-size:13px;color:#A1A1A6;text-align:right}
+html[data-theme="dark"].bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .settings-profile-card.bk-member-card{background:#1C1C1E!important;box-shadow:inset 0 0 0 .5px #3A3A3C!important}
+
+/* ---------- 38. Alles bewaard ---------- */
+html.bk-premium #content .bk-saved{margin:20px 0 8px;text-align:center;font-size:13px;color:var(--s-grey,#6E6E73)}
+
+/* ---------- 31. Jouw jaar ---------- */
+html.bk-premium .bk-wrapped{display:flex;align-items:center;gap:12px;margin-top:var(--s-gap,12px);padding:16px;border-radius:20px;background:#0A0A0A;color:#fff;cursor:pointer;position:relative}
+html.bk-premium .bk-wrapped-copy{display:grid;gap:2px;flex:1}
+html.bk-premium .bk-wrapped-copy strong{font-size:16px;font-weight:600}
+html.bk-premium .bk-wrapped-copy span{font-size:13px;color:#A1A1A6}
+html.bk-premium .bk-wrapped-go{font-size:15px;font-weight:600;white-space:nowrap}
+html.bk-premium .bk-wrapped-go::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bk-dot);margin-right:8px;vertical-align:.18em}
+html.bk-premium .bk-wrapped-close{border:0;background:transparent;color:#A1A1A6;font-size:20px;width:32px;height:32px;border-radius:999px;cursor:pointer}
+html.bk-premium .bk-year{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;outline:none}
+html.bk-premium .bk-year::-webkit-scrollbar{display:none}
+html.bk-premium .bk-year-slide{flex:0 0 100%;scroll-snap-align:start;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:24px;box-sizing:border-box}
+html.bk-premium .bk-year-label{font-size:15px;color:var(--s-grey,#6E6E73)}
+html.bk-premium .bk-year-value{font-size:44px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--s-ink,#0A0A0A);font-variant-numeric:tabular-nums}
+html.bk-premium .bk-year-sub{font-size:15px;color:var(--s-grey,#6E6E73)}
+html.bk-premium .bk-year-slide.is-cover .bk-year-value{font-size:28px}
+html.bk-premium .bk-year-dots{display:flex;justify-content:center;gap:6px;padding:8px 0 4px}
+html.bk-premium .bk-year-dots i{width:6px;height:6px;border-radius:50%;background:var(--s-line,#E5E5E5)}
+html.bk-premium .bk-year-dots i.on{background:var(--s-ink,#0A0A0A)}
+
+/* ---------- 33. Welcome from Kwin ---------- */
+html.bk-premium .bk-welcome{display:flex;gap:12px;align-items:flex-start;padding:4px 0 16px;margin-bottom:12px;border-bottom:.5px solid var(--s-line,#E5E5E5)}
+html.bk-premium .bk-welcome-avatar{flex:none;width:36px;height:36px;border-radius:50%;background:#0A0A0A;color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;position:relative}
+html.bk-premium .bk-welcome-avatar::after{content:"";position:absolute;right:0;bottom:1px;width:8px;height:8px;border-radius:50%;background:var(--bk-dot);box-shadow:0 0 0 2px var(--s-surface,#fff)}
+html.bk-premium .bk-welcome-copy{display:grid;gap:4px;min-width:0}
+html.bk-premium .bk-welcome-copy strong{font-size:16px;font-weight:600}
+html.bk-premium .bk-welcome-copy>span:not(.bk-welcome-actions){font-size:15px;color:var(--s-grey,#6E6E73);line-height:1.45}
+html.bk-premium .bk-welcome-actions{display:flex;gap:16px}
+html.bk-premium .bk-welcome-actions .bk-welcome-hide{color:var(--s-grey,#6E6E73)!important}
+
+/* ---------- 44. Btw done ---------- */
+html.bk-premium .bk-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 8px 8px}
+html.bk-premium .bk-done-dot{width:14px;height:14px;border-radius:50%;background:var(--bk-dot);margin-bottom:8px;animation:bk-done-in .5s cubic-bezier(.2,.8,.2,1) both}
+html.bk-premium .bk-done-title{font-size:28px;font-weight:700;letter-spacing:-.02em}
+html.bk-premium .bk-done-amount{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+html.bk-premium .bk-done-next{font-size:15px;color:var(--s-grey,#6E6E73);max-width:28ch}
+html.bk-premium .bk-done-ok{margin-top:16px;min-width:160px}
+@keyframes bk-done-in{from{transform:scale(0)}60%{transform:scale(1.25)}to{transform:scale(1)}}
+
+/* ---------- 27. The start screen's band becomes the app's band ---------- */
+html.bk-premium .boot-intro.bk-band-wipe.is-leaving{opacity:1!important;background-color:transparent!important;transition:background-color var(--boot-fade,320ms) ease}
+html.bk-premium .boot-intro.bk-band-wipe.is-leaving .boot-intro-stage{opacity:0;transition:opacity var(--boot-fade,320ms) ease,transform var(--boot-fade,320ms) ease}
+html.bk-premium .boot-intro.bk-band-wipe::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--bk-band-h,300px);background:#0A0A0A;border-radius:0 0 28px 28px;transform:scaleY(0);transform-origin:top;pointer-events:none}
+html.bk-premium .boot-intro.bk-band-wipe.is-leaving::before{transform:scaleY(1);transition:transform var(--boot-fade,320ms) cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- I6. A focus ring for keyboard users (taps never show it) ---------- */
+html.bk-premium :is(#mainApp,#modalRoot) :is(button,a,[role="button"],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--s-ink,#0A0A0A)!important;outline-offset:2px!important}
+
+/* ---------- I3. A button label never wraps to two lines ---------- */
+html.bk-premium :is(#mainApp,#modalRoot) :is(.btn,.link-btn,.r1d-action span,.period-seg-btn,.gv-calm-cta,.r1d-alert-cta){white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+html.bk-premium :is(#mainApp,#modalRoot) .btn{overflow:hidden}
+
+/* ---------- 47. ⌘K actions in the search ---------- */
+html.bk-premium .bk-actions .global-search-item strong::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bk-dot);margin-right:10px;vertical-align:.18em}
+
+@media (max-width:820px){
+  /* ---------- 7. More air between the blocks of the overview (inside a block it stays 12) ---------- */
+  html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content>:is(.gv-calm,.r1d-alert,.r1d-bento,.card,.dashboard-start,.bk-wrapped):not(:first-child){margin-top:24px!important}
+  html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content>.r1d-custom{margin-top:16px!important}
+
+  /* ---------- 22. Hairlines between rows ---------- */
+  @media (min-resolution:2dppx){
+    html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content :is(.mobile-card-row,.r1d-recent-row,.settings-center-group li,.mobile-card-group-title){border-width:.5px!important}
+  }
+
+  /* ---------- 23. Shapes that fit inside each other: inner radius = outer radius − the space between ---------- */
+  html.bk-premium body #modalRoot#modalRoot#modalRoot .quick-tiles .quick-action{border-radius:12px!important}
+  html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .r1d-w :is(.r1d-meter,.calm-meter){border-radius:999px!important}
+  html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .r1d-recent .r1d-recent-row:active{border-radius:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html.bk-premium .bk-odo-col,html.bk-premium .bk-done-dot{animation:none}
+  html.bk-premium .party-avatar img,html.bk-premium :is(.document-viewer,.doc-thumb,.receipt-photo) img{transition:none}
+}

@@ -156,9 +156,34 @@
     var bits=[];if(work.docs)bits.push(plural(work.docs,'bon','bonnen'));if(work.bank)bits.push(plural(work.bank,'bankregel','bankregels'));
     return 'Nog '+bits.join(' en ')+', '+minutesFor(work.docs,work.bank);
   }
+  // Premium 32+45 (Kwin 2026-12-12): with the premium layer on, a fresh month reads as "November afgesloten" with its
+  // numbers, and a quiet milestone shares this same line. No separate block, so nothing doubles.
+  function premiumOn(){return document.documentElement.classList.contains('bk-premium')}
+  function eur(v){var m=app('money');return m?m(v):'€ '+Number(v||0).toFixed(2)}
+  function monthClosed(now){
+    var st=appState(),y=now.getFullYear(),m=now.getMonth()-1;if(m<0){m=11;y--}
+    var pre=y+'-'+String(m+1).padStart(2,'0'),net=app('invoiceNet'),counts=app('invoiceCounts');
+    var omzet=0,kosten=0;
+    (st.invoices||[]).forEach(function(i){if(String(i.date||'').slice(0,7)===pre&&(!counts||counts(i)))omzet+=net?Number(net(i))||0:0});
+    (st.expenses||[]).forEach(function(e){if(String(e.date||'').slice(0,7)===pre)kosten+=Number(e.exVat||0)});
+    return {title:MONTHS[m].charAt(0).toUpperCase()+MONTHS[m].slice(1)+' afgesloten',detail:eur(omzet)+' omzet · '+eur(kosten)+' kosten'};
+  }
+  function milestone(now){
+    var st=appState(),y=String(now.getFullYear()),seen={};
+    try{seen=JSON.parse(localStorage.getItem('boekuna-mijlpalen')||'{}')||{}}catch(e){seen={}}
+    var bons=(st.expenses||[]).length,inv=(st.invoices||[]).filter(function(i){return i.status!=='draft'}).length,net=app('invoiceNet'),counts=app('invoiceCounts'),omzet=0;
+    (st.invoices||[]).forEach(function(i){if(String(i.date||'').slice(0,4)===y&&(!counts||counts(i)))omzet+=net?Number(net(i))||0:0});
+    var list=[[bons>=100,'bon100','Je 100e bon staat erin.'],[inv>=10,'fac10','Je 10e factuur is de deur uit.'],[omzet>=10000,'omzet10k-'+y,'Je eerste € 10.000 omzet van '+y+'.']];
+    for(var k=0;k<list.length;k++){
+      var it=list[k];if(!it[0])continue;
+      var at=seen[it[1]];if(!at){seen[it[1]]=at=Date.now();try{localStorage.setItem('boekuna-mijlpalen',JSON.stringify(seen))}catch(e){}}
+      if(Date.now()-at<3*86400000)return it[2];
+    }
+    return '';
+  }
   function calmLineHtml(){
     var st=appState();if(!st||!((st.expenses||[]).length||(st.invoices||[]).length))return '';
-    var now=window.__gevoelNow?new Date(window.__gevoelNow):new Date(),work=openWork(),qi=quarterInfo(now),fresh=freshStart(now),title,detail='',cta='',action='gevoelOpenWork()',kind='';
+    var extra='',now=window.__gevoelNow?new Date(window.__gevoelNow):new Date(),work=openWork(),qi=quarterInfo(now),fresh=freshStart(now),title,detail='',cta='',action='gevoelOpenWork()',kind='';
     var total=qi.done+work.total,pct=total?Math.round(qi.done/total*100):100;
     // UI-trucs 1 (Kwin 2026-11-04): "helemaal bij" only when nothing at all needs you. With a late invoice or a btw deadline
     // in the alert right under this line, only the bonnen and bank lines are done.
@@ -170,16 +195,18 @@
       kind='fresh';title=fresh.kind==='maand'?'Nieuwe maand, schone lei':'Nieuw kwartaal, schone lei';
       detail=work.total?(fresh.prev.charAt(0).toUpperCase()+fresh.prev.slice(1))+' even afronden? '+todoText(work)+'.':(urgent?bij+'.':fresh.kind==='maand'?'Je bent helemaal bij.':fresh.prev+' is helemaal bij.');
       cta=work.total?'Afronden':'';
+      if(premiumOn()&&fresh.kind==='maand'&&!work.total&&!urgent){var mc=monthClosed(now);title=mc.title;detail=mc.detail}
     }else if(work.total){
       kind='progress';title='Q'+qi.q+' · '+qi.done+' van '+total+' geregeld';detail=todoText(work)+'.';cta='Verder';
     }else{
       kind='clear';title=bij;detail=qi.done?'Q'+qi.q+' · '+plural(qi.done,'bon','bonnen')+' geregeld':'';
+      if(premiumOn()){var ms='';try{ms=milestone(now)}catch(e){}if(ms){detail=ms;extra=' has-mijlpaal'}}
     }
     // Implementation intention: when nothing needs you and no moment is set yet, offer one quietly.
     var plan=!moment()&&kind==='clear'?'<button type="button" class="gv-calm-plan" onclick="event.stopPropagation();gevoelPlanMoment()">Vast moment kiezen</button>':'';
     var meter=kind==='progress'||kind==='moment'&&work.total?'<span class="gv-calm-meter" aria-hidden="true"><i style="width:'+pct+'%"></i></span>':'';
     var clickable=!!cta;
-    return '<div class="gv-calm is-'+kind+'"'+(clickable?' role="button" tabindex="0" onclick="'+action+'" onkeydown="if(event.key===\'Enter\')'+action+'"':'')+'>'+
+    return '<div class="gv-calm is-'+kind+extra+'"'+(clickable?' role="button" tabindex="0" onclick="'+action+'" onkeydown="if(event.key===\'Enter\')'+action+'"':'')+'>'+
       '<span class="gv-calm-icon" aria-hidden="true">'+(kind==='clear'?'✓':kind==='moment'?'◷':kind==='fresh'?'✦':'')+(kind==='progress'?'<b>'+pct+'%</b>':'')+'</span>'+
       '<span class="gv-calm-copy"><strong>'+esc(title)+'</strong>'+(detail?'<span>'+esc(detail)+'</span>':'')+meter+plan+'</span>'+
       (cta?'<span class="gv-calm-cta">'+esc(cta)+'</span>':'')+'</div>';

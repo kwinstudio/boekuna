@@ -13,7 +13,7 @@
   #mainApp #content :is(.dashboard-start-step:not(:has(.dashboard-start-row)),.dashboard-start-row){display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 0}
   #mainApp #content .dashboard-start-row{border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:12px}
   #mainApp #content .dashboard-start-row:hover strong{text-decoration:underline}
-  #mainApp #content .dashboard-start-num{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--app-surface-muted,#F2F3F5);font-weight:700}
+  #mainApp #content .dashboard-start-num{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--app-surface-muted,#F5F5F7);font-weight:700}
   #mainApp #content .dashboard-start-num.is-done{background:#E5F5E8;color:#2F7D3B}
   html[data-theme="dark"] #mainApp #content .dashboard-start-num.is-done{background:#1E3324;color:#7FDB8B}
   #mainApp #content .dashboard-start-text strong{display:block;font-size:15px}
