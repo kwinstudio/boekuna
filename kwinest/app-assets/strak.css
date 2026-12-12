@@ -1,0 +1,253 @@
+/* strak.css — "OCD-proof" (Kwin 2026-12-12: "de app is niet top qua kleur, te veel, onduidelijk; zo OCD mogelijk").
+   One system on top of all earlier layers, loaded last. Huisstijl D stays the base (docs/boekuna/HUISSTIJL-D.md).
+
+   The rules (every phone screen follows them; nothing else is allowed):
+   Colour   ink #0A0A0A · grey #6E6E73 · line #E5E5E5 · mist #F5F5F7 · white. Two signal colours only:
+            green #137A3E = money in / done, red #D70015 = te laat / fout. No amber, blue, purple, pink or pale-green.
+   Type     5 sizes: 13 meta · 15 body · 17 title · 28 tile number · 44 band number (shrinks on narrow phones). 3 weights: 400 · 600 · 700.
+            Amounts always tabular figures; cents grey and 60 % size.
+   Shape    3 radii: 20 card · 12 inner · 999 pill/round.
+   Space    4-point grid; page edge 12, gap between blocks 12, list row min 60 high, inner padding 16.
+   Avatars  one neutral grey circle for everybody (a real logo still shows).
+   Lists    same row everywhere: avatar 36 · title 16/600 ink · sub 13 grey · amount 16/600 right. Group titles 13/600 grey.
+   Charts   omzet ink, kosten grey; winst is the ink line. Numbers carry the meaning, not colours. */
+
+:root{
+  --s-ink:#0A0A0A;--s-grey:#6E6E73;--s-line:#E5E5E5;--s-mist:#F5F5F7;--s-surface:#FFFFFF;--s-fill:#F0F0F2;
+  --s-good:#137A3E;--s-bad:#D70015;--s-bar:#C7C7CC;--s-chart:#0A0A0A;
+  --s-r-card:20px;--s-r-inner:12px;--s-gap:12px
+}
+html[data-theme="dark"]{
+  --s-ink:#F5F5F7;--s-grey:#A1A1A6;--s-line:#2C2C2E;--s-mist:#000000;--s-surface:#1C1C1E;--s-fill:#2C2C2E;
+  --s-good:#3DDC84;--s-bad:#FF6961;--s-bar:#48484A;--s-chart:#8E8E93
+}
+
+/* ---------- Avatars: one neutral circle (logos stay) ---------- */
+html body :is(#mainApp,#modalRoot)#mainApp .party-avatar,
+html body #modalRoot#modalRoot .party-avatar,
+html body #mainApp#mainApp#mainApp#mainApp .party-avatar[class*="tone-"]{background:var(--s-fill)!important;color:var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp .party-avatar[class*="tone-"] .party-initials,
+html body #modalRoot#modalRoot .party-avatar .party-initials{color:var(--s-ink)!important;font-weight:600!important}
+
+/* ---------- Charts: ink and grey ---------- */
+html body #mainApp#mainApp#mainApp#mainApp #content :is(.report-bar.omzet,.chart-bar.revenue,[data-series="omzet"]){background:var(--s-chart)!important}
+
+@media (max-width:820px){
+  /* ---------- Base scale (lower weight than the specific rules below, so those still win) ---------- */
+  html body #mainApp#mainApp#mainApp #content :is(strong,b,h3,.metric-value):not(.r1d-hero *){font-weight:600!important}
+  html body #mainApp#mainApp#mainApp #content :is(small,.section-meta,.metric-sub,.report-bar-meta,.help,.dashboard-start-text>span,.report-story-legend,.report-legend-row,.chart-legend):not(.r1d-hero *){font-size:13px!important;font-weight:400!important}
+  html body #mainApp#mainApp#mainApp #content :is(.section-meta,.metric-sub,.report-bar-meta,.help,.dashboard-start-text>span,.chart-legend,.report-story-legend):not(.r1d-hero *){color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp #content :is(.report-bar-list,.report-hbar,.report-list,.fold-list) :is(span,strong):not(.amount-cents):not(.r1d-hero *){font-size:15px!important}
+  html body #mainApp#mainApp#mainApp #content :is(.dashboard-start-text strong){font-size:16px!important}
+  html body #mainApp#mainApp#mainApp #content :is(.bar-label){font-size:11px!important;font-weight:400!important;color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp #content .card.metric:not(.metric-wide):not(.metric-huge) .metric-value:not(.r1d-hero *){font-size:28px!important;font-weight:700!important}
+  html body #mainApp#mainApp#mainApp #content :is(.link-btn){font-size:15px!important}
+  html body #mainApp#mainApp#mainApp .settings-profile-avatar{font-weight:600!important}
+  html body #mainApp#mainApp#mainApp #content :is(.btn,.r1d-alert-cta,.gv-calm-cta):not(.r1d-hero *){font-size:15px!important;font-weight:600!important}
+  html body #mainApp#mainApp#mainApp #content :is(.dashboard-start>p,.empty-state p,.empty p){font-size:15px!important;color:var(--s-grey)!important}
+
+  /* ---------- Page canvas and cards ---------- */
+  html body #mainApp#mainApp#mainApp#mainApp #content{--calm-label:var(--s-grey)}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.card,.r1d-tile,.r1d-recent,.r1d-alert,.gv-calm,.settings-profile-card,.settings-center-group>ul,.dashboard-start):not(.r1d-hero *){border-radius:var(--s-r-card)!important;border:0!important;box-shadow:none!important;background-color:var(--s-surface)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content>:is(.gv-calm,.r1d-alert,.r1d-bento,.card,.dashboard-start,.r1d-custom){margin-top:var(--s-gap)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bento{gap:var(--s-gap)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .list-toolbar{margin-top:var(--s-gap)!important;margin-bottom:var(--s-gap)!important}
+
+  /* ---------- Type: one scale ---------- */
+  html body #mainApp#mainApp#mainApp#mainApp #content .amount-cents{font-size:.6em!important;font-weight:inherit!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .amount-cents:not(.r1d-hero *){color:var(--s-grey)!important;opacity:1!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-recent-amount.is-in .amount-cents{color:inherit!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.metric-value,.calm-value,.r1d-recent-amount,.mobile-card-value){font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  /* Band: one title size, one number size on every tab. */
+  html body #mainApp#mainApp#mainApp#mainApp #content>.r1d-hero :is(.r1d-title h1,.dashboard-kpi-label){font-size:17px!important;font-weight:600!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content>.r1d-hero :not(.metric-wide):not(.metric-huge)>.metric-value{font-size:clamp(32px,11vw,44px)!important;font-weight:700!important;line-height:1.05!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content>.r1d-hero :is(.product-kpi-label,.metric-sub){font-size:13px!important;font-weight:400!important;color:rgba(255,255,255,.72)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content>.r1d-hero :is(.r1d-action){font-size:13px!important;font-weight:600!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content>.r1d-hero :is(.period-seg-select,.r1d-trend,.r1d-pill-btn){font-size:15px!important;font-weight:600!important}
+  /* Tiles: label 13 grey, number 28 ink, no coloured dot. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bento .calm-label{font-size:13px!important;font-weight:600!important;color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bento .calm-label::before{display:none!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bento .calm-value{font-size:28px!important;font-weight:700!important;color:var(--s-chart)!important}
+  /* Group / section titles: one style (Recent, Je bedrijf, Eerder deze week, Meer cijfers...). */
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent h2,.mobile-card-group,.settings-center-group-label){font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-group-label{margin:20px 4px 8px!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.card h2,.dashboard-start h2,.report-story h2){font-size:17px!important;font-weight:600!important;color:var(--s-chart)!important}
+
+  /* ---------- One list row ---------- */
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-row,.mobile-card-row){min-height:60px!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .mobile-card-row{padding-top:10px!important;padding-bottom:10px!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .mobile-card-row .mobile-card-main{min-height:40px!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .vk-bulk-start .link-btn{font-size:13px!important;color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-row,.mobile-card-main) .party-avatar{width:36px!important;height:36px!important;min-width:36px!important;font-size:12px!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-text strong,.mobile-card-title){font-size:16px!important;font-weight:600!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-text>span,.mobile-card-sub,.mobile-card-meta){font-size:13px!important;font-weight:400!important;color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-amount,.mobile-card-value){font-size:16px!important;font-weight:600!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-amount.is-in){color:var(--s-good)!important}
+  /* Settings rows: ink labels like every other list, 16/400; status text grey. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row{min-height:52px!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row :is(.settings-nav-copy,.settings-nav-copy strong){font-size:16px!important;font-weight:400!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row :is(svg,.settings-nav-chevron,.settings-center-status){color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row .settings-center-status{font-size:13px!important;font-weight:400!important}
+
+  /* ---------- Colour: only ink/grey, plus green (in/done) and red (late) ---------- */
+  /* Bars and meters: grey track, ink fill. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bars i{background:var(--s-fill)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bars i.is-now{background:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-meter,.dashboard-start-meter,.gv-calm-meter,.progress){background:var(--s-fill)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-meter,.r1d-meter.is-free,.dashboard-start-meter,.gv-calm-meter) i{background:var(--s-chart)!important}
+  /* "Te ontvangen" is money that is coming: ink, not red. Red is only for what is late (its own alert above). */
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-tile.has-attention .calm-value{color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-alert-dot{background:var(--s-bad)!important}
+  /* Done / check marks: ink tick on a grey circle. */
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.gv-calm-icon,.dashboard-start-num.is-done){background:var(--s-fill)!important;color:var(--s-chart)!important}
+  /* Text links: ink, never green. */
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.link-btn,.gv-calm-plan,.dashboard-start-hide){color:var(--s-chart)!important;font-weight:600!important}
+  /* Status dots next to amounts: gone; a late item says it in red text where it matters. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .mobile-card-side :is(.status-dot,.mobile-card-dot,.dot){display:none!important}
+
+  /* ---------- Less on the overview ---------- */
+  /* "Je bonnen zijn bij": when nothing needs you it is no longer a block, just a quiet line on the page
+     (it keeps "Vast moment kiezen" and the clean-slate words). A block only when there is something to do. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear.is-clear:not(.r1d-hero *){background:transparent!important;background-color:transparent!important;padding:4px 18px 0!important;min-height:0!important;gap:0!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear .gv-calm-icon{display:none!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear .gv-calm-copy strong{font-size:15px!important;font-weight:600!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm.is-clear .gv-calm-copy>span{font-size:13px!important}
+  /* The Widgets button is a quiet text link, not another block. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-custom-btn{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--s-grey)!important;font-size:13px!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-custom-btn :is(svg,span){color:var(--s-grey)!important}
+
+  /* ---------- Chips: one height, one weight ---------- */
+  html body #mainApp#mainApp#mainApp#mainApp #content .list-chip-row :is(.filter-btn,.list-chip-select,.list-chip-more){height:36px!important;min-height:36px!important;font-size:15px!important;font-weight:600!important;border-radius:999px!important}
+
+  /* ---------- Charts: ink = now / omzet, grey = kosten / before. Meaning sits in the labels and numbers. ---------- */
+  html body #mainApp#mainApp#mainApp#mainApp #content .report-story-line path:not([stroke-dasharray]){stroke:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .report-story-line path[stroke-dasharray]{stroke:var(--s-bar)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .report-story-line circle{fill:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .report-story-legend i.is-now{background:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .report-story-icon{background:var(--s-fill)!important;color:var(--s-ink)!important;border-radius:var(--s-r-inner)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .report-story-icon svg{color:var(--s-ink)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.bar.sales,.report-vbar-col,.report-hbar-track span,.progress>span,.report-duo-bar:not(.is-prev)){background:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.bar.costs,.report-duo-bar.is-prev){background:var(--s-bar)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .chart-legend .legend-dot{background:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .chart-legend span+span .legend-dot{background:var(--s-bar)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.report-kpi,.card.metric) .metric-head :is(i,.dot)::before,
+  html body #mainApp#mainApp#mainApp#mainApp #content [style*="--kpi-dot"],
+  html body #mainApp#mainApp#mainApp#mainApp #content [data-kpi-dot]{--kpi-dot:transparent}
+}
+
+/* ---------- Computer (Kwin 2026-12-12 "Ja, alles live": same rules on the desktop app) ---------- */
+:root{--s-chart-2:#C7C7CC;--s-chart-3:#6E6E73}
+html[data-theme="dark"]{--s-chart-2:#3A3A3C;--s-chart-3:#636366}
+@media (min-width:821px){
+  /* Cards: one radius, no border, no shadow. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .card{border-radius:var(--s-r-card)!important;box-shadow:none!important;border-color:transparent!important}
+  /* No coloured dots before tile labels; labels 13/600 grey; numbers 28/700 ink. */
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.dashboard-kpi-label,.product-kpi-label,.calm-row)::before{display:none!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.dashboard-kpi-label,.product-kpi-label,.metric-head){font-size:13px!important;font-weight:600!important;color:var(--s-grey)!important;letter-spacing:0!important;text-transform:none!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .card.metric:not(.metric-wide):not(.metric-huge) .metric-value{font-size:28px!important;font-weight:700!important;color:var(--s-ink)!important;font-variant-numeric:tabular-nums;line-height:1.1!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .amount-cents{color:var(--s-grey)!important;font-size:.6em!important;font-weight:inherit!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.metric-sub,.section-meta,.help,small){font-size:13px!important;font-weight:400!important;color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.card h2,.card h3){font-size:17px!important;font-weight:600!important;color:var(--s-ink)!important}
+  /* Tile pictures: ink and grey. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .kpi-bars rect{fill:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .kpi-ring :is(.ring-0){stroke:var(--s-chart)!important;background:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .kpi-ring :is(.ring-1){stroke:var(--s-chart-3)!important;background:var(--s-chart-3)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .kpi-ring :is(.ring-2){stroke:var(--s-chart-2)!important;background:var(--s-chart-2)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .kpi-share .is-open{background:var(--s-chart-2)!important;opacity:1!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .kpi-share .is-late{background:var(--s-bad)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.dashboard-kpi,.product-kpi) .kpi-time i{background:var(--s-chart)!important}
+  /* Charts: omzet ink, kosten light grey, winst mid grey. */
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.bar.sales,.legend-dot:not(.cost):not(.profit),.report-vbar-col,.progress>span,.report-duo-bar:not(.is-prev),.report-hbar-track span){background:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.bar.costs,.legend-dot.cost,.report-duo-bar.is-prev){background:var(--s-chart-2)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.bar.profit,.legend-dot.profit){background:var(--s-chart-3)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .report-story-line path:not([stroke-dasharray]){stroke:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .report-story-line circle{fill:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.progress,.dashboard-start-meter){background:var(--s-fill)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .dashboard-start-meter i{background:var(--s-chart)!important}
+  /* Signals: no amber or pale green; badges grey, late stays red. */
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.assistant-insight-icon,.dashboard-start-num.is-done,.report-story-icon){background:var(--s-fill)!important;color:var(--s-ink)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.assistant-insight-icon,.report-story-icon) :is(svg,use){color:var(--s-ink)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .badge.warn{background:var(--s-fill)!important;color:var(--s-ink)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .badge.warn::before{background:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.link-btn,.dashboard-start-hide){color:var(--s-ink)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .party-avatar{background:var(--s-fill)!important;color:var(--s-ink)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .party-avatar .party-initials{color:var(--s-ink)!important}
+  /* One row style in "Nog te doen": title 15/600 ink, line under it 13 grey, button 15/600. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .dashboard-attention-copy strong{font-size:15px!important;font-weight:600!important;color:var(--s-ink)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .dashboard-attention-copy>span{font-size:13px!important;font-weight:400!important;color:var(--s-grey)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.dashboard-attention-cta,.btn){font-size:15px!important;font-weight:600!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .badge{font-size:13px!important;font-weight:600!important}
+  /* Kosten per categorie is kosten: the kosten grey, like the kosten bars. */
+  html body #mainApp#mainApp#mainApp#mainApp #content .category-row:not(.report-customers-card *) .progress>span{background:var(--s-chart-2)!important}
+  /* Tile sub lines stay one line (13 px would wrap the Btw tile to three). */
+  html body #mainApp#mainApp#mainApp#mainApp #content .dashboard-kpis .metric-sub{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%}
+}
+
+/* ---------- Round 2 (Kwin 2026-12-12 "echt alles, ook kleine functies, extra knoppen, extra opties"): sheets, forms, menu,
+   settings pages, widgets sheet, lists on the smaller pages. Same rules, every width. ---------- */
+/* Titles: a sheet or a settings page has one title, 28/700 ink. Headings that get focus for screen readers show no ring. */
+html body #modalRoot#modalRoot#modalRoot .modal:not(.invoice-page) :is(#modalTitle,.modal-head h2,.modal-head h3){font-size:28px!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-center [id^="settings-title-"]{font-size:28px!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--s-ink)!important;background:transparent!important;border:0!important}
+html body :is(#mainApp,#modalRoot) :is(h1,h2,h3)[tabindex="-1"]:focus{outline:none!important;box-shadow:none!important}
+/* Step titles inside a sheet: 17/600. */
+html body #modalRoot#modalRoot#modalRoot .modal :is(.mobile-invoice-step h2,.modal-body h2,.modal-body h3:not(#modalTitle)){font-size:17px!important;font-weight:600!important;color:var(--s-ink)!important}
+/* Labels and small headings in forms and sheets: 13/600 grey, sentence case. */
+html body :is(#modalRoot#modalRoot#modalRoot,#mainApp#mainApp#mainApp) :is(.field>label,.field label:not(.choice-chip):not(.settings-theme-option):not(.switch),legend,.mobile-flow-eyebrow,.section-label,.form-label){font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--s-grey)!important}
+/* Sub lines under rows in sheets: 13 grey (they were 10 to 12). */
+html body #modalRoot#modalRoot#modalRoot :is(.quick-action small,.quick-action-sub,.action-row small,.help){font-size:13px!important;font-weight:400!important;color:var(--s-grey)!important}
+/* Chips everywhere: 15/600; the chosen one is ink (not navy, not green). */
+html body :is(#modalRoot#modalRoot#modalRoot,#mainApp#mainApp#mainApp#mainApp) :is(.choice-chip,.expense-day-chip,.expense-category-chips button,.filter-btn){font-size:15px!important;font-weight:600!important;letter-spacing:0!important}
+html body :is(#modalRoot#modalRoot#modalRoot,#mainApp#mainApp#mainApp#mainApp) :is(.expense-day-chip.active,.expense-category-chips .active,.expense-category-chips [aria-pressed="true"],.choice-chip:has(input:checked)){background:var(--s-ink)!important;border-color:var(--s-ink)!important;color:var(--s-surface)!important}
+/* Links and secondary actions: ink, never green. Step bars ink on grey. */
+html body #modalRoot#modalRoot#modalRoot :is(.link-btn,.mobile-new-customer,.mobile-flow-action:not(.primary)){color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot :is(.mobile-new-customer,.mobile-flow-action) :is(svg,.icon){color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .mobile-invoice-progress span{font-size:13px!important;font-weight:600!important;border-top-color:var(--s-fill)!important}
+html body #modalRoot#modalRoot#modalRoot .mobile-invoice-progress span.active{border-top-color:var(--s-ink)!important;color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .modal svg[stroke="#2F7D3B"],html body #modalRoot#modalRoot#modalRoot .modal :is(.expense-photo-hint,.receipt-hint) :is(svg,.icon){color:var(--s-ink)!important;stroke:currentColor}
+/* Settings: the chosen Weergave is outlined in ink; its tick is ink. */
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-option{border-radius:var(--s-r-inner)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-option:has(input:checked){border-color:var(--s-ink)!important;box-shadow:inset 0 0 0 1px var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-option :is(strong,span){color:var(--s-ink)!important;font-size:15px!important;font-weight:600!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-option:has(input:checked) .settings-theme-copy strong::after{color:var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-swatch-light{background:linear-gradient(90deg,#FFFFFF 0 62%,#0A0A0A 62% 70%,#F5F5F7 70%)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-theme-swatch-dark{background:linear-gradient(90deg,#1C1C1E 0 62%,#F5F5F7 62% 70%,#000000 70%)!important}
+/* Small pages' lists (Relaties, Diensten, Bank): letter headings grey, open amounts ink, late red. */
+html body #mainApp#mainApp#mainApp#mainApp #content .contact-letter-row td{font-size:13px!important;font-weight:600!important;color:var(--s-grey)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .phone-row-amount{font-size:16px!important;font-weight:600!important;color:var(--s-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .phone-row-amount.is-late{color:var(--s-bad)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content :is(.phone-row-sub,.phone-row-meta,td>span:not(.phone-row-amount):not(.badge)){font-weight:400!important}
+/* Menu: group names 13/600, items 16/600, the name card 16/600. */
+html body #sidebar#sidebar :is(.nav-group){font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+html body #sidebar#sidebar :is(.nav-item,.drawer-theme){font-size:16px!important;font-weight:600!important}
+html body #sidebar#sidebar .drawer-avatar{font-weight:600!important}
+html body #sidebar#sidebar .bookuna-wordmark small{font-size:13px!important;font-weight:400!important}
+/* Widgets sheet: the previews follow the tiles (no dots, ink/grey bars, ink numbers); "on" is an ink tick. */
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .calm-label::before{display:none!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .calm-label{font-size:13px!important;font-weight:600!important;color:var(--s-grey)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev :is(.calm-value,.r1d-tile.has-attention .calm-value){color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .r1d-bars i{background:var(--s-fill)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .r1d-bars i.is-now{background:var(--s-chart)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .r1d-meter{background:var(--s-fill)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wprev .r1d-meter i{background:var(--s-chart)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wcard{border-radius:var(--s-r-card)!important}
+html body #modalRoot#modalRoot#modalRoot .r1d-wcard.is-on .r1d-wtoggle{background:var(--s-ink)!important;color:var(--s-surface)!important}
+html body #modalRoot#modalRoot#modalRoot .party-avatar{background:var(--s-fill)!important;color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .party-avatar .party-initials{color:var(--s-ink)!important;font-weight:600!important}
+/* Sheet corners: 20 like every block; rows inside 12. */
+html body #modalRoot#modalRoot#modalRoot .modal :is(.card,.action-list,.quick-actions-list,.mobile-invoice-choice,.r1d-wcard){border-radius:var(--s-r-card)!important}
+/* "Heb je de bon?" in Kosten toevoegen: an ink icon in a plain block, no dashed green. */
+html body #modalRoot#modalRoot#modalRoot .expense-scan-instead{border:1px solid var(--s-line)!important;border-radius:var(--s-r-inner)!important;background:var(--s-surface)!important}
+html body #modalRoot#modalRoot#modalRoot .expense-scan-instead :is(svg,use){color:var(--s-ink)!important}
+html body #modalRoot#modalRoot#modalRoot .expense-scan-instead strong{font-weight:600!important}
+html body #modalRoot#modalRoot#modalRoot .expense-scan-instead span>span{color:var(--s-grey)!important}
+/* Dark: a chosen chip or an "on" tick may not be a light block (theme rule), so it is graphite with a light edge. */
+html[data-theme="dark"] body :is(#modalRoot#modalRoot#modalRoot,#mainApp#mainApp#mainApp#mainApp) :is(.expense-day-chip.active,.expense-category-chips .active,.expense-category-chips [aria-pressed="true"],.choice-chip:has(input:checked)){background:#48484A!important;border-color:#8E8E93!important;color:#F5F5F7!important}
+html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot .mobile-invoice-progress span.active{border-top-color:#8E8E93!important}
+html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot .r1d-wcard.is-on .r1d-wtoggle{box-shadow:inset 0 0 0 1px #8E8E93!important}
+html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot .r1d-wcard.is-on .r1d-wtoggle{background:#3A3A3C!important;color:#F5F5F7!important;box-shadow:inset 0 0 0 1px #F5F5F7}
+/* Invoice form: "Nog controleren" sits on mist, not pale green; totals 15/600 and 16/700. */
+html body #modalRoot#modalRoot#modalRoot .invoice-check{background:var(--s-mist)!important;border-color:var(--s-line)!important;border-radius:var(--s-r-inner)!important}
+html body #modalRoot#modalRoot#modalRoot .invoice-check-head strong{font-size:15px!important;font-weight:600!important}
+html body #modalRoot#modalRoot#modalRoot .badge{font-size:13px!important;font-weight:600!important}
+html body #modalRoot#modalRoot#modalRoot :is(.invoice-totals,.totals) span{font-size:15px!important;font-weight:400!important}
+html body #modalRoot#modalRoot#modalRoot :is(.invoice-totals,.totals) strong{font-size:16px!important;font-weight:700!important}
