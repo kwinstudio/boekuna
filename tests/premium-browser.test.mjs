@@ -96,6 +96,15 @@ try{
   await page.evaluate(()=>navigate('settings'));await page.waitForTimeout(500);
   assert.equal(await page.locator('#content .bk-member-card').count(),1,'member card');
 
+  // 41: Beveiliging shows this device and a way to log out everywhere else; the member card stays on the list only.
+  await page.locator('#content [data-settings-open="security"]').first().click();await page.waitForTimeout(500);
+  assert.equal(await page.locator('#content .settings-device-now').count(),1,'this device row');
+  assert.equal(await page.locator('#content [data-settings-action="signout-others"]').count(),1,'log out elsewhere button');
+  assert.equal(await page.locator('#content .bk-member-card').count(),0,'no member card inside a section');
+  {const calls=await page.evaluate(async()=>{const seen=[];window.__settingsSignOutTest=true;window.getSupabase=async()=>({auth:{signOut:async o=>{seen.push(o);return {error:null}}}});
+    window.boekunaAsk=(o,yes)=>yes();await window.settingsSignOutOthers(null);await new Promise(r=>setTimeout(r,50));return seen});
+   assert.deepEqual(calls,[{scope:'others'}],'signs out the other sessions only');}
+
   // 15: real quotes and ellipsis in toasts.
   await page.evaluate(()=>toast('Kies "Deel crediteren" onder Meer...'));
   const t=await page.locator('#toastRoot .toast').last().textContent();

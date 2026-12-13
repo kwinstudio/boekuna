@@ -194,7 +194,10 @@
 
   /* ---------- 29. Member card at the top of Instellingen ---------- */
   function memberCard(){
-    var card=document.querySelector('#content .settings-profile-card');if(!card||card.querySelector('.bk-member'))return;
+    var card=document.querySelector('#content .settings-profile-card');if(!card)return;
+    // Only on the Instellingen list itself: inside a section the big card would push the content down.
+    if(document.querySelector('#content [data-view="detail"]')){card.classList.remove('bk-member-card');var m=card.querySelector('.bk-member');if(m)m.remove();return}
+    if(card.querySelector('.bk-member'))return;
     var plan='',since='';
     try{var b=billingSnapshot;if(b&&b.plan)plan=call('billingPlanLabel',b.plan)||''}catch(e){}
     try{var u=currentUser&&currentUser.supabaseUser;if(u&&u.created_at){var d=new Date(u.created_at);if(!isNaN(d))since='Lid sinds '+MONTHS[d.getMonth()]+' '+d.getFullYear()}}catch(e){}
@@ -453,6 +456,8 @@
   new MutationObserver(function(list){
     for(var i=0;i<list.length;i++){var t=list[i].target;if(t&&t.closest&&t.closest('.bk-odo'))continue;soon();return}
   }).observe(document.body,{childList:true,subtree:true});
+  // Opening a settings section only flips data-view; draw the member card again then.
+  new MutationObserver(function(){try{memberCard()}catch(e){}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-view']});
   window.addEventListener('storage',function(e){if(e.key==='boekuna-hide-amounts')applyHidden()});
   soon();
   // The overview is drawn before this file loads: draw it once more so the year card and welcome are there from the start.

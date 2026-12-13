@@ -219,12 +219,44 @@
     return block(themeBlock())+block('<div class="form-grid">'+select+'</div>','Startpagina')+block(help+hide,'Uitleg')+(assistant?'<div class="settings-center-embedded">'+assistant+'</div>':'');
   }
 
+  // Premium 41 (Kwin 2026-12-12): see where you are logged in and end the other sessions yourself. The device list itself
+  // needs the server; this shows this device and your last login, and logs out everywhere else with Supabase's own
+  // "others" sign-out, so it works without a server step.
+  function deviceName(){
+    var ua=navigator.userAgent||'',os=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'Apparaat';
+    var app=/BoekunaApp|Boekuna\//.test(ua)?'Boekuna-app':/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'browser';
+    return os+' · '+app;
+  }
+  function lastLogin(){
+    var at='';try{at=currentUser&&currentUser.supabaseUser&&currentUser.supabaseUser.last_sign_in_at||''}catch(e){}
+    if(!at)return '';var d=new Date(at);if(isNaN(d))return '';
+    return 'Laatst ingelogd '+d.toLocaleDateString('nl-NL',{day:'numeric',month:'long'})+' om '+d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  }
+  function devicesBlock(){
+    var off=TEST_MODE_NO_AUTH;
+    return block(
+      line('Dit apparaat',hint(deviceName()+(lastLogin()?' · '+lastLogin():'')),'<span class="settings-device-now">Nu actief</span>')
+      +line('Andere apparaten',hint('Telefoon kwijt of ergens vergeten uit te loggen? Log daar met één tik uit. Hier blijf je ingelogd.'),'<button class="btn" type="button" data-settings-action="signout-others"'+(off?' disabled':'')+'>Elders uitloggen</button>')
+    ,'Ingelogde apparaten');
+  }
+  window.settingsSignOutOthers=async function(btn){
+    if(TEST_MODE_NO_AUTH&&!window.__settingsSignOutTest)return;
+    var go=function(){(async function(){
+      if(btn){btn.disabled=true;btn.textContent='Bezig…'}
+      try{var sb=await getSupabase();var r=await sb.auth.signOut({scope:'others'});if(r&&r.error)throw r.error;toast('Je bent op alle andere apparaten uitgelogd.')}
+      catch(e){toast(friendlyErrorText(e&&e.message||'Uitloggen lukte niet. Probeer het zo nog eens.'))}
+      finally{if(btn){btn.disabled=false;btn.textContent='Elders uitloggen'}}
+    })()};
+    if(typeof askConfirm==='function')askConfirm('Op alle andere apparaten uitloggen?',{title:'Op alle andere apparaten uitloggen?',text:'Hier blijf je ingelogd. Op je andere telefoons en computers moet je opnieuw inloggen.',ok:'Uitloggen'},go);else go();
+  };
+
   function securityPanel(){
     var mfaText=TEST_MODE_NO_AUTH?'Niet beschikbaar in de testmodus.':mfaEnabled===true?'Aan. Je logt in met je wachtwoord en een code uit je app.':mfaEnabled===false?'Uit. Aanbevolen voor je financiële gegevens.':'Status ophalen…';
     return block(
       line('Tweestapsverificatie','<span data-settings-mfa-text>'+esc(mfaText)+'</span>','<button class="btn" type="button" onclick="accountMenu()">Beheren</button>')
       +line('Wachtwoord',hint('Je krijgt een veilige link in je e-mail om een nieuw wachtwoord te kiezen.'),'<button class="btn" type="button" data-settings-action="password-link">Link sturen</button>')
     )
+    +devicesBlock()
     +block(line('Privacy & veiligheid',hint('Hoe Boekuna je account en administratie beschermt.'),'<button class="btn" type="button" onclick="showSecurity()">Bekijken</button>'))
     +'<div class="settings-center-note settings-hint">Je administratie is afgeschermd per account. Alleen jij kunt erbij.</div>';
   }
@@ -540,6 +572,7 @@
       if(name==='remove-logo')removeInvoiceLogo();
       else if(name==='pick-logo'){var file=document.getElementById('settingsLogoFile');if(file)file.click()}
       else if(name==='password-link')sendPasswordLink(action);
+      else if(name==='signout-others')window.settingsSignOutOthers(action);
       else if(name==='preview-invoice')previewInvoiceLayout(draftDesign(action.closest('form')));
     });
     el.addEventListener('submit',function(event){
