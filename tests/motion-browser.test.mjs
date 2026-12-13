@@ -102,7 +102,9 @@ try{
     await page.waitForTimeout(900);
     await page.locator('#content .mobile-card-row .mobile-card-main').first().click();
     await page.locator('#modalRoot .modal').waitFor();
-    assert.equal(await page.locator('#modalRoot .modal.motion-from-row').count(),1,'Details grow from the tapped row');
+    // On a phone every sheet comes up from below, the invoice screen too (Kwin 2026-12-13: near the top of a list it came from above).
+    assert.equal(await page.locator('#modalRoot .modal.motion-from-row').count(),0,'On a phone details do not grow from the tapped row');
+    assert.equal(await page.locator('#modalRoot .modal').evaluate(e=>getComputedStyle(e).animationName),'boekuna-sheet-up','Details slide up from below');
     await context.close();
   }
 

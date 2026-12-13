@@ -74,7 +74,22 @@
     if(title&&bar){var r=title.getBoundingClientRect(),b=bar.getBoundingClientRect();on=r.bottom<=b.bottom}
     if(on!==compact){compact=on;root.classList.toggle('bk-compact',on)}
   }
-  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(syncCompact)}}
+  /* Puntjes (Kwin 2026-12-13: "als we omlaag scrollen dat het menu weggaat, en als we weer scrollen dat het terugkomt"):
+     the top bar slides away while you read down and is back the moment you scroll up, like Safari and the App Store.
+     Always there at the top of a page, while you search, with the menu or a sheet open, and after opening another page. */
+  var barAway=false,lastY=0,turnY=0,barDir=0;
+  function setBar(away){if(away!==barAway){barAway=away;root.classList.toggle('bk-bar-away',away)}}
+  function syncBar(){
+    var y=Math.max(0,window.scrollY||0),doc=document.documentElement;
+    if(!phone.matches||y<72||root.classList.contains('header-searching')||document.querySelector('#modalRoot .modal,#sidebar.open,#content.bk-paging')){setBar(false);lastY=turnY=y;return}
+    if(y+window.innerHeight>=doc.scrollHeight-2){lastY=y;return} // the bounce at the very end is not scrolling up
+    var d=y>lastY?1:y<lastY?-1:0;
+    if(d&&d!==barDir){barDir=d;turnY=lastY} // the finger turned here
+    if(barDir>0&&y-turnY>12)setBar(true);else if(barDir<0&&turnY-y>12)setBar(false);
+    lastY=y;
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){syncCompact();syncBar()})}}
+  window.boekunaShowBar=function(){setBar(false);lastY=turnY=Math.max(0,window.scrollY||0)};
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll,{passive:true});
 
@@ -84,6 +99,7 @@
       cents(content);
       new MutationObserver(function(records){
         records.forEach(function(r){r.addedNodes.forEach(cents)});
+        if(records.some(function(r){return r.target===content&&r.addedNodes.length})&&!window.__boekunaPeekRender)window.boekunaShowBar();
         onScroll();
       }).observe(content,{childList:true,subtree:true});
     }

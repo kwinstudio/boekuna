@@ -36,6 +36,14 @@
     release();
     el.classList.remove('is-released');el.classList.add('is-pressed');pressed=el;since=Date.now();
   },{capture:true,passive:true});
+  // A finger that starts to swipe sideways (to the next tab, vegen.js) is not pressing: that swipe keeps the touch, so no
+  // pointercancel comes and the tile under the finger stayed grey for the whole swipe (Kwin 2026-12-13).
+  var downX=0,downY=0;
+  document.addEventListener('touchstart',function(e){var t=e.touches[0];if(t){downX=t.clientX;downY=t.clientY}},{capture:true,passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!pressed)return;var t=e.touches[0];if(!t)return;
+    if(Math.abs(t.clientX-downX)>8||Math.abs(t.clientY-downY)>8){var el=pressed;pressed=null;el.classList.remove('is-pressed','is-released')}
+  },{capture:true,passive:true});
   // pointercancel also fires when a touch turns into a scroll, so scrolling a list never leaves a row pressed.
   ['pointerup','pointercancel','dragstart'].forEach(function(type){document.addEventListener(type,release,{capture:true,passive:true})});
 

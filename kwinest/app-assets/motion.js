@@ -332,7 +332,8 @@
     if(records&&records.some(function(r){return r.removedNodes.length})){modal.classList.add('motion-sheet-swap');var bd=modal.closest('.modal-backdrop');if(bd)bd.classList.add('motion-sheet-swap');return}
     if(!lastTap||Date.now()-lastTap.time>900||reduced.matches)return;
     // On a phone a sheet slides up from below, so where the row was does not matter: no need to measure the new sheet (2026-12-12).
-    if(phone.matches&&isSheet(modal)){lastTap=null;return}
+    // The invoice screen too (Kwin 2026-12-13: it grew out of the row, so near the top of a list it came from above).
+    if(phone.matches){lastTap=null;return}
     var m=modal.getBoundingClientRect(),r=lastTap.rect;lastTap=null;
     modal.style.transformOrigin=Math.round(r.left+r.width/2-m.left)+'px '+Math.round(r.top+r.height/2-m.top)+'px';
     modal.classList.add('motion-from-row');
@@ -341,7 +342,7 @@
   // While a phone sheet slides in, its body is not a scroll area yet (see motion.css): iPhone Safari would leave the part that
   // started below the screen unpainted until the first touch. Lifting it when the slide ends repaints the whole sheet.
   function markSheetEntering(modal){
-    if(!phone.matches||reduced.matches||!isSheet(modal))return;
+    if(!phone.matches||reduced.matches||!modal)return;
     modal.classList.add('sheet-entering');
     var done=function(){modal.classList.remove('sheet-entering');modal.removeEventListener('animationend',onEnd)};
     var onEnd=function(e){if(e.target===modal)done()};
@@ -383,7 +384,7 @@
   function isSheet(dialog){return !!dialog&&!dialog.classList.contains('invoice-page')}
   function slideOutCopy(from){
     var root=document.getElementById('modalRoot'),backdrop=root&&root.querySelector('.modal-backdrop'),dialog=backdrop&&backdrop.querySelector('.modal');
-    if(!phone.matches||reduced.matches||!isSheet(dialog))return;
+    if(!phone.matches||reduced.matches||!dialog)return; // every sheet goes back down, the invoice screen too
     var ghost=backdrop.cloneNode(true),kept=ghost.querySelector('.modal'),top=dialog.scrollTop;
     ghost.classList.add('motion-sheet-ghost');ghost.removeAttribute('onclick');ghost.setAttribute('aria-hidden','true');ghost.inert=true;
     ghost.querySelectorAll('[id],[name],[onclick]').forEach(function(el){el.removeAttribute('id');el.removeAttribute('name');el.removeAttribute('onclick')});
