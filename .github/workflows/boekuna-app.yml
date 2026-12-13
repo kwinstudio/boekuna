@@ -43,6 +43,8 @@ on:
       - "kwinest/app-assets/vegen.js"
       - "tests/vegen-browser.test.mjs"
       - "kwinest/app-assets/klopt.*"
+      - "kwinest/app-assets/puntjes.css"
+      - "tests/puntjes-browser.test.mjs"
       - "tests/ui-trucs-browser.test.mjs"
       - "kwinest/app-assets/premium.*"
       - "tests/premium-browser.test.mjs"
@@ -313,6 +315,10 @@ jobs:
         run: |
           node tests/vegen-browser.test.mjs
           BOOKUNA_BROWSER=webkit node tests/vegen-browser.test.mjs
+      - name: Puntjes op de i (bovenbalk weg bij scrollen, elk blad van onderen, zoeken staat stil, geen oude resten) — Chromium and WebKit
+        run: |
+          node tests/puntjes-browser.test.mjs
+          BOOKUNA_BROWSER=webkit node tests/puntjes-browser.test.mjs
       - name: UI-trucs (één naam per actie, filterknop, te laat, vrij te besteden, vraagblad, titel bij scrollen, blad omlaag, historie) — Chromium and WebKit
         run: |
           node tests/ui-trucs-browser.test.mjs

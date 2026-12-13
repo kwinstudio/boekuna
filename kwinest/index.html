@@ -4331,6 +4331,7 @@ async function retryDocumentAttentionFetch(){
 let profileReturnPage='';
 async function navigate(p,opts={}){
  if(!PAGE_TITLES[p])p='dashboard'; // An unknown page opens the overview (release audit C-14).
+ if(p==='hours'&&typeof phoneLayout==='function'&&phoneLayout()&&PAGE_TITLES.trips)p='trips'; // One place for hours on a phone: the old "Uren & ritten" screen is gone there (Kwin 2026-12-13).
  const minPlan=PAGE_MIN_PLAN[p];
  if(minPlan&&!(await requirePlanAccess(minPlan,PAGE_TITLES[p]||'Deze pagina')))return;
  if(p==='profile'&&page!=='profile')profileReturnPage=page;
@@ -4713,7 +4714,7 @@ function openHeaderSearch(scope,opts={}){
    globalSearchScope='';
    const chips=`<div class="global-search-chips" role="group" aria-label="Zoek in">${[['','Alles'],['Facturen','Facturen'],['Kosten','Kosten'],['Bonnen','Bonnen'],['Relaties','Relaties']].map(([v,l])=>`<button type="button" data-scope="${v}" aria-pressed="${v===''}" onclick="setGlobalSearchScope('${v}')">${l}</button>`).join('')}</div>`;
    panel.innerHTML=`<div class="global-search">${phoneLayout()?chips:''}<div id="globalSearchResults" aria-live="polite"></div></div>`;
-   panel.hidden=false;placeHeaderSearchPanel();renderGlobalSearchResults();
+   panel.hidden=false;document.documentElement.classList.add('bk-search-lock');placeHeaderSearchPanel();renderGlobalSearchResults();
   }else{panel.hidden=true;panel.innerHTML=''}
  }
  if(opts.focus!==false)setTimeout(()=>{input.focus();try{input.setSelectionRange(input.value.length,input.value.length)}catch(_){}},30);
@@ -4722,7 +4723,7 @@ function closeHeaderSearch(opts={}){
  const bar=document.getElementById('headerSearch'),input=document.getElementById('headerSearchInput'),panel=document.getElementById('headerSearchPanel');if(!bar||bar.hidden)return;
  clearTimeout(headerSearchTimer);
  const scope=headerSearchScope,hadQuery=String(input?.value||'').trim()!==''||headerSearchQuery()!=='';
- bar.hidden=true;bar.closest('.topbar')?.classList.remove('is-searching');document.documentElement.classList.remove('header-searching');
+ bar.hidden=true;bar.closest('.topbar')?.classList.remove('is-searching');document.documentElement.classList.remove('header-searching','bk-search-lock');
  if(panel){panel.hidden=true;panel.innerHTML=''}
  document.getElementById('globalSearchButton')?.setAttribute('aria-expanded','false');
  if(input)input.value='';
@@ -4957,7 +4958,7 @@ function dashboardCalmPhoneHtml(kpi,greeting,periodControl,notices){
  return '<div class="page-head dashboard-page-head calm-head r1d-head"><div><h1 class="sr-only" aria-label="'+esc('Overzicht, '+greeting.title)+'">Overzicht</h1></div></div>'+notices+
  '<section class="r1d-hero">'+
   '<div class="grid dashboard-kpis dashboard-kpis-calm"><button type="button" class="card metric dashboard-kpi dashboard-kpi-profit kpi-hero" data-kpi-dot="winst" onclick="navigate(\'reports\')"><div class="metric-head"><span class="dashboard-kpi-label">Winst</span></div><div class="metric-value">'+money(kpi.profit)+'</div></button></div>'+
-  '<div class="r1d-period"><div class="r1d-pill">'+(trend==null?'':'<span class="r1d-trend'+(trend<0?' is-down':'')+'">'+(trend<0?'↓ ':'↑ ')+Math.abs(trend)+'% ·</span>')+'<div class="dashboard-period-control page-period-slot">'+periodControl+'</div></div></div>'+
+  '<div class="r1d-period"><div class="r1d-pill">'+(trend==null?'':'<span class="r1d-trend'+(trend<0?' is-down':'')+'">'+(trend<0?'↓ ':'↑ ')+Math.abs(trend)+'%</span>')+'<div class="dashboard-period-control page-period-slot">'+periodControl+'</div></div></div>'+
   '<div class="r1d-actions">'+act('Factuur','i-file','newInvoice()')+act('Bon scannen','i-camera',"openReceiptCamera('auto')")+act('Bank','i-bank','quickBankChoice()')+'</div>'+
  '</section>'+
  phoneUrgentHtml()+
@@ -5363,7 +5364,7 @@ function reportPhoneExtrasHtml(from,to,cur,before=[],after=[]){
  const vatCard=card('Btw per kwartaal',phoneLayout()?'':'Dit jaar · te betalen',vbars(quarters.map(x=>({label:'Q'+x.q,value:compact(x.vat),n:x.vat,sub:x.sub,soft:!x.past})),'#8B6CEF',vatMax)+'<div class="summary-lines">'+line('Dit jaar tot nu',money(vatTotal),true)+'</div>','',money(vatTotal));
  // 3 Nog te ontvangen by age, and per customer.
  const open=state.invoices.filter(i=>invoiceCounts(i)&&i.kind!=='credit'&&toCents(invoiceOutstanding(i))>0),age=i=>i.dueDate?-daysUntil(i.dueDate):0;
- const buckets=[['korter dan 30 dagen',i=>age(i)<30,'#D99A1C'],['30 tot 60 dagen te laat',i=>age(i)>=30&&age(i)<60,'#E5534B'],['langer dan 60 dagen',i=>age(i)>=60,'#8A1C1C']].map(([label,fn,color])=>({label,color,value:roundMoney(open.filter(fn).reduce((s,i)=>s+invoiceOutstanding(i),0))}));
+ const buckets=[['korter dan 30 dagen',i=>age(i)<30,'var(--t-kosten,#8A8D94)'],['30 tot 60 dagen te laat',i=>age(i)>=30&&age(i)<60,'color-mix(in srgb,var(--t-bad,#C4152B) 55%,transparent)'],['langer dan 60 dagen',i=>age(i)>=60,'var(--t-bad,#C4152B)']].map(([label,fn,color])=>({label,color,value:roundMoney(open.filter(fn).reduce((s,i)=>s+invoiceOutstanding(i),0))}));
  const openTotal=roundMoney(buckets.reduce((s,b)=>s+b.value,0));
  const stack=segs=>`<div class="report-stack" aria-hidden="true">${segs.filter(s2=>s2.value>0).map(s2=>`<span style="--w:${pct(s2.value/Math.max(1,segs.reduce((a,b)=>a+Math.max(0,b.value),0))*100).toFixed(1)}%;--c:${s2.color}"></span>`).join('')}</div>`;
  const legend=items=>`<div class="report-legend">${items.map(x=>`<div class="report-legend-row${x.value>0?'':' is-empty'}"><i style="--c:${x.color}"></i><span>${esc(x.label)}</span><strong>${money(x.value)}${x.meta?` <small>${esc(x.meta)}</small>`:''}</strong></div>`).join('')}</div>`;
@@ -5372,7 +5373,7 @@ function reportPhoneExtrasHtml(from,to,cur,before=[],after=[]){
  const receivable=card('Nog te ontvangen',open.length?money(openTotal)+' · '+open.length+' '+(open.length===1?'factuur':'facturen')+' · incl. btw':'Alles is betaald',open.length?stack(buckets)+legend(buckets)+(custRows.length?'<div class="summary-lines report-open-customers">'+custRows.map(([name,r])=>`<div class="total-line"><span>${esc(name)} <small>${r.late?r.late+' te laat':r.due?'vervalt '+dateShortNL(r.due):''}</small></span><strong>${money(r.value)}</strong></div>`).join('')+'</div>':''):'<p class="help">Er staat geen factuur meer open.</p>','',open.length?money(openTotal):'Alles betaald');
  // 4 Apart zetten voor belasting: this year's VAT and an income-tax estimate, next to the bank balance.
  const taxPct=Number(state.meta?.taxReservePct??30),ibReserve=roundMoney(Math.max(0,yearProfit)*taxPct/100),vatReserve=Math.max(0,yearVat),bank=cashBalance(),hasBank=state.transactions.length>0,reserve=roundMoney(vatReserve+ibReserve),free=roundMoney(bank-reserve);
- const reserveSegs=[{label:'btw',value:vatReserve,color:'#8B6CEF'},{label:'inkomstenbelasting',value:ibReserve,color:'#C4B5FD',meta:taxPct+'%'},...(hasBank?[{label:'vrij',value:Math.max(0,free),color:'#63D471'}]:[])];
+ const reserveSegs=[{label:'btw',value:vatReserve,color:'var(--t-accent,#0A66D8)'},{label:'inkomstenbelasting',value:ibReserve,color:'color-mix(in srgb,var(--t-accent,#0A66D8) 45%,transparent)',meta:taxPct+'%'},...(hasBank?[{label:'vrij',value:Math.max(0,free),color:'var(--t-good,#1F7A4A)'}]:[])];
  const reserveCard=card('Apart zetten voor belasting',(hasBank?'Van wat op je rekening staat':'Dit jaar')+' · schatting',stack(reserveSegs)+legend(reserveSegs)+(hasBank?'<div class="summary-lines">'+line('Op je rekening volgens bank',money(bank))+line('Samen apart zetten','− '+money(reserve))+line('Vrij te besteden',free<0?'− '+money(Math.abs(free)):money(free),true)+'</div>':'<div class="summary-lines">'+line('Samen apart zetten',money(reserve),true)+'</div>'),'',money(reserve));
  // 5 Balans in het kort.
  const assets=roundMoney(Math.max(0,bank)+cur.ar),debts=roundMoney(Math.max(0,yearVat)),balMax=Math.max(1,assets,debts);
