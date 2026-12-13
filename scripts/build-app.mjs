@@ -427,7 +427,7 @@ appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/helder.js?v=202
 {const headEnd=appHtml.indexOf('</head>');appHtml=appHtml.slice(0,headEnd)+'<link rel="stylesheet" href="/assets/klopt.css?v=20261105a">\n'+'<link rel="stylesheet" href="/assets/strak.css?v=20261212a">\n'+'<link rel="stylesheet" href="/assets/premium.css?v=20261212a">\n'+appHtml.slice(headEnd);}
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/klopt.js?v=20261104a"></script>\n');
 // Premium gevoel (Kwin 2026-12-12): last, after gevoel and klopt, so it wraps their versions of the overview and search.
-appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/premium.js?v=20261212a"></script>\n');
+appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/premium.js?v=20261213a"></script>\n');
 
 fs.rmSync(target,{recursive:true,force:true});
 fs.mkdirSync(target,{recursive:true});

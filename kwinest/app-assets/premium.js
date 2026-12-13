@@ -97,14 +97,25 @@
       node.parentNode.replaceChild(frag,node);
     });
     if(!any)return;
-    clearTimeout(el.__bkOdo);
+    clearTimeout(el.__bkOdo);el.__bkOdoLive=true;
     // Back to plain text afterwards, so fitting the number to the screen and copying it keep working.
-    el.__bkOdo=setTimeout(function(){el.querySelectorAll('.bk-odo').forEach(function(s){s.replaceWith(document.createTextNode(s.querySelector('.bk-odo-ghost').textContent))});el.normalize()},900);
+    el.__bkOdo=setTimeout(function(){el.querySelectorAll('.bk-odo').forEach(function(s){s.replaceWith(document.createTextNode(s.querySelector('.bk-odo-ghost').textContent))});el.normalize();el.__bkOdoLive=false},900);
+  }
+  // A copy of the screen taken mid-roll (the swipe neighbours, a re-render) must never keep the rolling digits:
+  // their text would read "011033000". Anything rolling that is not the live roll goes straight back to plain text.
+  function settleCopies(){
+    var list=document.querySelectorAll('.bk-odo');
+    for(var i=0;i<list.length;i++){
+      var s=list[i],host=s.closest('.metric-value,.dashboard-summary-value');
+      if(host&&host.__bkOdoLive&&!s.closest('.bk-peek,[data-bk-shown],[inert]'))continue;
+      var g=s.querySelector('.bk-odo-ghost');s.replaceWith(document.createTextNode(g?g.textContent:''));if(host)host.normalize();
+    }
   }
   function checkCounts(){
+    if(window.__boekunaPeekRender)return;
     var els=document.querySelectorAll('#content '+COUNT.split(',').join(',#content '));
     for(var i=0;i<els.length;i++){
-      var el=els[i],key=countKey(el,i),text=el.textContent;
+      var el=els[i];if(el.closest('.bk-peek,[inert]'))continue;var key=countKey(el,i),text=el.textContent;
       if(el.querySelector('.bk-odo'))continue;
       var before=lastValues[key];lastValues[key]=text;
       if(before===undefined||before===text||reduced.matches)continue;
@@ -431,7 +442,7 @@
     queued=false;
     try{addFilledSymbols();syncTabs()}catch(e){}
     try{eyeButton();markMoney()}catch(e){}
-    try{checkCounts()}catch(e){}
+    try{settleCopies();checkCounts()}catch(e){}
     try{drawReportLine()}catch(e){}
     try{trimOverview();drawEmpty();shortenNames()}catch(e){}
     try{memberCard();paintSaved()}catch(e){}
