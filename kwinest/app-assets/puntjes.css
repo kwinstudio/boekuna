@@ -142,5 +142,6 @@ html body #modalRoot#modalRoot#modalRoot#modalRoot #tripForm input[type="checkbo
 html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .choice-chip input:checked+span{background:transparent!important;border-color:transparent!important;color:inherit!important}
 /* Keyboard focus ring was still the old green in sheets and chips. One blue. */
 html:root:root{--app-focus:var(--t-accent)}
-/* Desktop "Nieuwe factuur": the sticky Annuleren / Concept / Versturen bar was see-through and lay on top of the totals. */
-html body #modalRoot#modalRoot#modalRoot#modalRoot .modal>.modal-foot{background-color:inherit!important;z-index:2}
+/* Sheets and pop-ups: the sticky title and the sticky button bar were see-through. On a scrolled sheet the title lay on top of
+   the first field ("Kosten aanpassen") and the buttons on top of the totals ("Nieuwe factuur", factuur bekijken). */
+html body #modalRoot#modalRoot#modalRoot#modalRoot .modal>:is(.modal-head,.modal-foot){background-color:inherit!important;z-index:2}

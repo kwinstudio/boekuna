@@ -168,7 +168,8 @@ function renderAskBoekunaAnswer(result){
 function answerAskBoekuna(question){
   const Q=qnaEngine(),input=document.getElementById('assistantQuestion');
   const value=String(question??input?.value??'').trim();
-  if(!Q||!value)return null;
+  if(!Q)return null;
+  if(!value){if(question==null){input?.focus();if(typeof toast==='function')toast('Typ eerst je vraag, of tik op een voorbeeld.')}return null}
   const result=Q.answer(value,assistantQuestionFacts());
   assistantLastQuestionAnswer=result;
   recordAssistantMetric(result.supported?'supported_intent':'unsupported_intent');
