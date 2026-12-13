@@ -48,10 +48,12 @@ html:root:root:root:root:has(#mainApp:not(.hidden)) body:has(#mainApp:not(.hidde
 html body:has(#mainApp:not(.hidden)) :is(#mainApp,#appMain){background:transparent!important}
 html body #mainApp#mainApp#mainApp#mainApp#mainApp #content{background:transparent!important}
 
-/* ---------- Glass: one card for everything ---------- */
+/* ---------- Glass: one card for everything ----------
+   Cards are translucent over the still haze without a live blur: the haze is soft, so a blur looks the same, and dozens of
+   blurred layers make scrolling heavy (WebKit on CI timed out). The live blur stays on the floating bars, buttons and sheets. */
 html body #mainApp#mainApp#mainApp#mainApp#mainApp #content :is(.card,.r1d-tile,.r1d-recent,.r1d-alert,.gv-calm:not(.is-clear),.dashboard-start,.settings-profile-card,.settings-center-group>ul,.trip-duo,.table-wrap,.list-card,.mobile-list,.report-card,.fold-list,.bk-member-card,.bk-wrapped,.bk-welcome):not(.r1d-hero *):not(.r1d-hero):not(:is(.card,.r1d-tile,.list-card,.table-wrap,.mobile-list,.report-card) *),
 html body #modalRoot#modalRoot#modalRoot#modalRoot .modal :is(.card,.action-list,.quick-actions-list,.mobile-invoice-choice,.r1d-wcard,.settings-center-group>ul){
-  background:var(--t-card)!important;background-color:var(--t-card)!important;-webkit-backdrop-filter:var(--t-blur)!important;backdrop-filter:var(--t-blur)!important;
+  background:var(--t-card)!important;background-color:var(--t-card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   border:.5px solid var(--t-hair)!important;box-shadow:var(--t-rim),var(--t-shadow)!important;border-radius:var(--t-r)!important;corner-shape:squircle
 }
 /* Inside a sheet the sheet itself is the glass, so blocks in it are plain white rows (Apple grouped style). */
