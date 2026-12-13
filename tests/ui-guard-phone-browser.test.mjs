@@ -7,10 +7,13 @@
 //     moves a few pixels or a colour that changes makes this red, with the new picture and a red diff picture in
 //     tests/artifacts/ui-guard/ (uploaded by CI).
 //
-// Changed the look on purpose? Approve the new pictures:
-//   UPDATE_UI_BASELINES=1 node tests/ui-guard-phone-browser.test.mjs
-// Run that with Playwright 1.56.1's Chromium (the version CI uses); otherwise copy the "actual" pictures from the
-// CI artifact "ui-guard" into tests/visual-baselines/phone/ instead. See .claude/skills/bug-jager/SKILL.md.
+// Changed the look on purpose? Approve the new pictures from CI: text is rasterised a little differently on every
+// machine, so only pictures made by the CI runner itself match. Take the actual-*.png files from the CI artifact
+// "ui-guard" of the PR's run and copy them over tests/visual-baselines/phone/*.png (look at each one first):
+//   id=$(gh api repos/kwinstudio/boekuna/actions/runs/<run>/artifacts --jq '.artifacts[]|select(.name=="ui-guard")|.id')
+//   gh api repos/kwinstudio/boekuna/actions/artifacts/$id/zip > ui-guard.zip
+// UPDATE_UI_BASELINES=1 writes local pictures instead (only useful on the CI image itself). Run with
+// BOEKUNA_RELEASE_PROFILE=full like CI, otherwise some menu items are missing.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -116,5 +119,5 @@ const report=['UI guard '+browserName+': '+checked+' screens',...problems.map(p=
 fs.writeFileSync(path.join(outDir,'report.txt'),report+'\n');
 if(update)console.log('Approved '+created.length+' screenshots in tests/visual-baselines/phone/');
 assert.deepEqual(problems,[],'UI checks found problems:\n'+problems.join('\n'));
-assert.deepEqual(changed,[],'Screens look different from the approved screenshots (see tests/artifacts/ui-guard/'+browserName+'/diff-*.png):\n'+changed.join('\n')+'\nIntended? Approve them: UPDATE_UI_BASELINES=1 node tests/ui-guard-phone-browser.test.mjs (Playwright 1.56.1 Chromium), or copy the actual-*.png from the CI artifact "ui-guard".');
+assert.deepEqual(changed,[],'Screens look different from the approved screenshots (see tests/artifacts/ui-guard/'+browserName+'/diff-*.png):\n'+changed.join('\n')+'\nIntended? Copy the actual-*.png from the CI artifact "ui-guard" over tests/visual-baselines/phone/ (see the top of this file).');
 console.log('UI guard '+browserName+': PASS ('+checked+' screens, light + dark'+(pixels?', pixels equal to the approved screenshots':'')+')');

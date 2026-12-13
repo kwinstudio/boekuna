@@ -56,11 +56,15 @@ Severity and categories: see `references/issue-taxonomy.md`. Aim for 5-15 well-p
 
 ## After fixing bugs: approve the new look
 
-When a fix changes how a screen looks on purpose, the UI guard goes red with `diff-*.png` pictures. Approve:
+When a fix changes how a screen looks on purpose, the UI guard in CI goes red with `diff-*.png` pictures. Text is
+rasterised a little differently on every machine, so pictures made locally never match CI. Approve from CI: push the
+fix, wait for the red run, download the artifact `ui-guard` of that run and copy its `chromium/actual-*.png` over
+`tests/visual-baselines/phone/*.png` (drop the `actual-` prefix). Look at each new picture before you commit it: the
+baseline is what "good" means.
 ```bash
-npm install --prefix tests --no-save playwright@1.56.1 && ./tests/node_modules/.bin/playwright install chromium
-UPDATE_UI_BASELINES=1 node tests/ui-guard-phone-browser.test.mjs
+id=$(gh api repos/kwinstudio/boekuna/actions/runs/<run-id>/artifacts --jq '.artifacts[]|select(.name=="ui-guard")|.id')
+gh api repos/kwinstudio/boekuna/actions/artifacts/$id/zip > /tmp/ui-guard.zip && unzip -o -d /tmp/ui-guard /tmp/ui-guard.zip
+for f in tests/visual-baselines/phone/*.png; do cp /tmp/ui-guard/chromium/actual-$(basename $f) $f; done
 ```
-Without Playwright 1.56.1's Chromium (the CI version), take the `actual-*.png` files from the CI artifact `ui-guard`
-of the PR (gh api: `repos/kwinstudio/boekuna/actions/runs/<run>/artifacts`) and copy them over the files in
-`tests/visual-baselines/phone/`. Look at each new picture before you commit it: the baseline is what "good" means.
+New screens: add them to `SCREENS` in the test; the first CI run reports "no approved screenshot yet" and its artifact
+holds the picture to approve. Run local checks with `BOEKUNA_RELEASE_PROFILE=full`, like CI.
