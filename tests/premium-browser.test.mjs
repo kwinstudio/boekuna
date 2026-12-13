@@ -77,6 +77,21 @@ try{
   assert.match(hero.replace(/\s+/g,' '),/€/,'hero amount is back as plain text after the roll');
   assert.equal(await page.locator('#content .bk-odo').count(),0,'odometer spans are cleaned up');
 
+  // A copy of the screen taken while digits roll (swipe neighbours) goes back to plain text, never "011033000".
+  {const r=await page.evaluate(async()=>{
+    state.expenses.push({id:'eX',date:localDateOnly(new Date()),vendor:'Test',category:'Kantoor',paymentMethod:'bank',exVat:33,vatRate:21});render();
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const rolling=document.querySelectorAll('#content .bk-odo').length;
+    const copy=document.createElement('div');copy.className='bk-peek';copy.innerHTML=document.getElementById('content').innerHTML;document.body.appendChild(copy);
+    await new Promise(r=>setTimeout(r,250));
+    const left=copy.querySelectorAll('.bk-odo').length,texts=[...copy.querySelectorAll('.metric-value')].map(e=>e.textContent.trim());copy.remove();
+    state.expenses=state.expenses.filter(e=>e.id!=='eX');render();
+    return {rolling,left,texts};
+  });
+  assert.ok(r.rolling>0,'digits roll after a change');
+  assert.equal(r.left,0,'copies settle');
+  assert.ok(r.texts.every(t=>!/\d{5,}/.test(t.replace(/[.\s]/g,'').replace(/,\d\d$/,''))),'copied amounts read normally: '+JSON.stringify(r.texts));}
+
   // 29 + 38: member card and saved line on Instellingen.
   await page.evaluate(()=>navigate('settings'));await page.waitForTimeout(500);
   assert.equal(await page.locator('#content .bk-member-card').count(),1,'member card');
