@@ -117,7 +117,7 @@ try{
  }
  await page.setViewportSize({width:390,height:844});await nav('insights');
  assert.equal(await page.getByRole('heading',{name:'Voor jou'}).count(),1);
- assert.equal(await page.getByText('Je week in Boekuna',{exact:true}).count(),1);
+ assert.equal(await page.getByText('Je maand in Boekuna',{exact:true}).count(),1);
  const cards=page.locator('.assistant-insight-card');assert.ok(await cards.count()>=4,'Full insights page should expose relevant grouped insights');
  await cards.first().click();await page.getByRole('dialog').waitFor();
  const detail=await page.getByRole('dialog').innerText();assert.match(detail,/Wat zien we\?/);assert.match(detail,/Waarom zie je dit\?/);assert.match(detail,/Wat kun je doen\?/);

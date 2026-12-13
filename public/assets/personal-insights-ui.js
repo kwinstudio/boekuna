@@ -246,7 +246,7 @@ function groupSection(title,items,iconId){
   return '<section class="card assistant-group"><div class="section-head"><div><h2 class="assistant-group-title">'+icon(iconId)+' '+esc(title)+'</h2></div><span class="section-meta">'+items.length+'</span></div><div class="assistant-insight-list">'+items.map(x=>assistantCard(x)).join('')+'</div></section>'
 }
 function renderWeekly(summary){
-  return '<aside class="card assistant-week"><div class="section-head"><div><h2>Je week in Boekuna</h2><p>Stand van deze maand</p></div></div><div class="assistant-week-grid">'+
+  return '<aside class="card assistant-week"><div class="section-head"><div><h2>Je maand in Boekuna</h2><p>Stand tot vandaag</p></div></div><div class="assistant-week-grid">'+
     [['Omzet',money(summary.revenue)],['Kosten',money(summary.costs)],['Winst',money(summary.profit)],['Btw apartzetten',money(summary.vatReserve)]].map(([label,value])=>'<div class="assistant-week-stat"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>').join('')+
     '</div><div class="help" style="margin-top:10px">'+(summary.overdueInvoices?summary.overdueInvoices+' '+(summary.overdueInvoices===1?'factuur':'facturen')+' te laat · ':'')+(summary.documentsToReview?summary.documentsToReview+' document'+(summary.documentsToReview===1?'':'en')+' controleren':'Geen open documentcontrole')+'</div></aside>'
 }
