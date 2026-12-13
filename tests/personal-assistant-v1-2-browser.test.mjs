@@ -181,6 +181,8 @@ try{
   }
  }
  await page.setViewportSize({width:390,height:844});
+ // The app draws the screen again after a resize; opening the to-do list before that is done closed it again (WebKit, CI).
+ await page.waitForTimeout(400);
  await openTodo();
  await page.getByRole('button',{name:/Vraag Boekuna/i}).first().click();
  const suggestion=page.getByRole('dialog').locator('.assistant-question-suggestion').first();
