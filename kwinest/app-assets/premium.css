@@ -77,7 +77,7 @@ html.bk-premium .bk-wrapped{display:flex;align-items:center;gap:12px;margin-top:
 html.bk-premium .bk-wrapped-copy{display:grid;gap:2px;flex:1}
 html.bk-premium .bk-wrapped-copy strong{font-size:16px;font-weight:600}
 html.bk-premium .bk-wrapped-copy span{font-size:13px;color:#A1A1A6}
-html.bk-premium .bk-wrapped-go{font-size:15px;font-weight:600;white-space:nowrap}
+html.bk-premium .bk-wrapped-go{font:inherit;font-size:15px;font-weight:600;white-space:nowrap;border:0;background:transparent;color:inherit;padding:0;min-height:32px;cursor:pointer}
 html.bk-premium .bk-wrapped-go::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bk-dot);margin-right:8px;vertical-align:.18em}
 html.bk-premium .bk-wrapped-close{border:0;background:transparent;color:#A1A1A6;font-size:20px;width:32px;height:32px;border-radius:999px;cursor:pointer}
 html.bk-premium .bk-year{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;outline:none}

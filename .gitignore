@@ -1,3 +1,5 @@
 .boekuna-backups/
 *.backup
 dist/
+tests/artifacts/ui-guard/
+bug-jager-uitvoer/

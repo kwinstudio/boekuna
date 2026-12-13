@@ -1,0 +1,4 @@
+references/issue-taxonomy.md and the workflow in SKILL.md are adapted from the "dogfood" skill in
+https://github.com/vercel-labs/agent-browser (skill-data/dogfood), Copyright Vercel, Inc.,
+licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+Changes: rewritten for Boekuna (Playwright instead of agent-browser, Boekuna fixture, Dutch report template).

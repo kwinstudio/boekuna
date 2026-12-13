@@ -260,7 +260,7 @@
   function wrappedCardHtml(){
     var y=wrappedYear(now());if(!y||store('wrapped-'+y)==='weg')return '';
     var s=yearStats(y);if(s.invoices<1&&s.costs<3)return '';
-    return '<div class="bk-wrapped" role="button" tabindex="0" onclick="premiumOpenYear()" onkeydown="if(event.key===\'Enter\')premiumOpenYear()"><span class="bk-wrapped-copy"><strong>Jouw '+y+' in Boekuna</strong><span>'+plural(s.invoices,'factuur','facturen')+' · '+plural(s.bonnen||s.costs,'bon','bonnen')+'</span></span><span class="bk-wrapped-go">Bekijken</span><button type="button" class="bk-wrapped-close" aria-label="Niet meer tonen" onclick="event.stopPropagation();premiumHideYear('+y+')">×</button></div>';
+    return '<div class="bk-wrapped" onclick="premiumOpenYear()"><span class="bk-wrapped-copy"><strong>Jouw '+y+' in Boekuna</strong><span>'+plural(s.invoices,'factuur','facturen')+' · '+plural(s.bonnen||s.costs,'bon','bonnen')+'</span></span><button type="button" class="bk-wrapped-go">Bekijken</button><button type="button" class="bk-wrapped-close" aria-label="Niet meer tonen" onclick="event.stopPropagation();premiumHideYear('+y+')">×</button></div>';
   }
   window.premiumHideYear=function(y){store('wrapped-'+y,'weg');call('render')};
   window.premiumOpenYear=function(){
