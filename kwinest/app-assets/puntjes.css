@@ -107,3 +107,59 @@ html body #mainApp#mainApp#mainApp#mainApp #content .forecast-track>span{backgro
 html:not([data-theme="dark"]) body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .mobile-new-customer{color:#0A5CC4!important}
 html:not([data-theme="dark"]) body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .mobile-new-customer :is(svg,.icon){color:#0A5CC4!important}
 html body #mainApp#mainApp#mainApp#mainApp #content .mobile-card-value.bk-money{display:inline-block;padding-block:3px;margin-block:-3px}
+
+/* ---------- 8. Bug-jager 2026-12-13 (.claude/skills/bug-jager, klik-alles + flows) ---------- */
+/* Titanium made the member card (Instellingen) and the "Jouw jaar" card (Overzicht) glass, but premium.css still gave
+   their text white: in light mode name, avatar and "Bekijken" were white on white. Text follows the glass now. */
+html body #mainApp#mainApp#mainApp#mainApp#mainApp#mainApp #content :is(.bk-member-card,.bk-wrapped){color:var(--t-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card :is(.settings-profile-text strong,.bk-member-mark){color:var(--t-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card :is(.settings-profile-text span,.bk-member-line){color:var(--t-grey)!important}
+html body #mainApp#mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card .settings-profile-avatar{background:var(--t-accent-tint)!important;color:var(--t-accent)!important}
+html body #mainApp#mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-wrapped :is(.bk-wrapped-copy strong,.bk-wrapped-go){color:var(--t-ink)!important}
+html body #mainApp#mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-wrapped :is(.bk-wrapped-copy span,.bk-wrapped-close){color:var(--t-grey)!important}
+/* Nieuwe factuur stap 2: the chosen btw (21% / 9% / Geen) looked exactly like the others. Same "chosen" look as every chip. */
+html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .mobile-vat-choice .mobile-flow-action:is(.active,[aria-pressed="true"]){background:var(--t-ink)!important;color:var(--t-bg)!important;border-color:var(--t-ink)!important}
+html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .mobile-vat-choice .mobile-flow-action:is(.active,[aria-pressed="true"]){background:#48484A!important;color:#F2F2F4!important;border-color:#8E8E93!important}
+/* Nieuwe factuur: the totals and the Vorige/Volgende bar were square white strips on the grey sheet. */
+html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .mobile-invoice-step :is(.mobile-invoice-nav,.invoice-editor-summary){background:transparent!important;box-shadow:none!important}
+/* "Zoek een klant": a box inside a box. The label is the field; the input in it has no second frame. */
+html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .invoice-customer-search input{border:0!important;box-shadow:none!important;background:transparent!important;outline:none}
+/* Banktransactie: the chosen Inkomsten/Uitgaven was green and the label shouted in capitals. One blue, normal label. */
+html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .tx-direction-option:has(input:checked){background:var(--t-accent-tint)!important;border-color:var(--t-accent)!important;color:var(--t-accent)!important}
+html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .tx-direction-option:has(input:checked) span{color:var(--t-accent)!important;font-weight:600}
+html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .tx-form .field-label{text-transform:none!important;letter-spacing:0!important}
+/* Rit: the tick boxes were 13 px browser squares. */
+html body #modalRoot#modalRoot#modalRoot#modalRoot #tripForm input[type="checkbox"]{width:22px!important;height:22px!important;flex:none;accent-color:var(--t-accent);margin:0}
+/* Desktop top bar: eye 40x36, search 40, Nieuw 44, account 38 and a 10 px "Opgeslagen" side by side. One 40 px row. */
+@media (min-width:821px){
+  html body #mainApp#mainApp#mainApp#mainApp .top-actions :is(#bkHideAmounts,#globalSearchButton,#accountAvatar){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important}
+  html body #mainApp#mainApp#mainApp#mainApp .top-actions #quickNew{height:40px!important;min-height:40px!important}
+  html body #mainApp#mainApp#mainApp#mainApp .top-actions #cloudSyncBadge{font-size:12px!important;min-height:28px;display:inline-flex;align-items:center}
+  /* Text links next to buttons ("Waar vind ik mijn bankbestand?", "Vraag Boekuna"): 15 px tall, hard to hit. */
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.page-actions,.product-page-actions,.assistant-dashboard-actions,.section-head) .link-btn{min-height:32px!important;display:inline-flex!important;align-items:center;padding-inline:4px!important;text-decoration:none!important}
+}
+/* Dark: a chosen btw chip in "Kosten toevoegen" still had the old green inside (theme-dark.css). Same grey as the other chosen chips. */
+html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .choice-chip input:checked+span{background:transparent!important;border-color:transparent!important;color:inherit!important}
+/* Keyboard focus ring was still the old green in sheets and chips. One blue. */
+html:root:root{--app-focus:var(--t-accent)}
+/* Sheets and pop-ups: the sticky title and the sticky button bar were see-through. On a scrolled sheet the title lay on top of
+   the first field ("Kosten aanpassen") and the buttons on top of the totals ("Nieuwe factuur", factuur bekijken). */
+html body #modalRoot#modalRoot#modalRoot#modalRoot .modal>.modal-foot{background-color:inherit!important;z-index:2}
+/* (desktop only: on the phone the title scrolls with the sheet, and a filled title would cover the grab handle) */
+@media (min-width:821px){html body #modalRoot#modalRoot#modalRoot#modalRoot .modal>.modal-head{background-color:inherit!important;z-index:2}}
+/* Overzicht: "1 factuur te laat +1" broke over two lines next to a wide "Herinnering sturen". Title on one line, smaller button. */
+@media (max-width:820px){
+  html body #mainApp#mainApp#mainApp#mainApp#mainApp #content .r1d-alert .r1d-alert-copy{flex:1 1 auto;min-width:0}
+  html body #mainApp#mainApp#mainApp#mainApp#mainApp #content .r1d-alert .r1d-alert-cta{flex:none;font-size:14px!important;padding-inline:12px!important}
+}
+@media (min-width:375px) and (max-width:820px){
+  html body #mainApp#mainApp#mainApp#mainApp#mainApp #content .r1d-alert .r1d-alert-copy strong{white-space:nowrap}
+}
+/* Desktop Overzicht at laptop width: five small cards, and "Btw Q4 apartzetten" / "Nog te ontvangen" broke over two lines
+   next to the little icon. Below 1440 px the icon goes (it only repeats the label), the label stays on one line. */
+@media (min-width:821px) and (max-width:1439px){
+  html body #mainApp#mainApp#mainApp#mainApp #content .dashboard-kpi .metric-head .metric-icon{display:none!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .dashboard-kpi .dashboard-kpi-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* Desktop Overzicht "Resultaat" with nothing booked: a line of text instead of only flat bars. */
+html body #mainApp#mainApp#mainApp#mainApp #content .dashboard-result-empty{margin:8px 0 0!important;font-size:14px;color:var(--t-grey)!important}

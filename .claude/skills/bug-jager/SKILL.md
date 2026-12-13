@@ -33,6 +33,18 @@ already uses, against the real built app with fictional data, so it needs no log
    text that wraps into an odd second line, the same word twice (title and subtitle), icons of different sizes in one
    row, buttons with different heights or corner radius, colours outside the one blue + greys, cards not lined up on the
    same left edge, empty tiles, numbers without `,00`, English words, anything under the tab bar or the round +.
+3b. **Tap everything.** `node .claude/skills/bug-jager/scripts/klik-alles.mjs bug-jager-uitvoer --only=phone --scheme=light --no-build`
+   taps every button, link, tab, switch, checkbox, select and summary on all 16 pages and in the Nieuw, account and
+   search sheets, each on a fresh app, and goes one level deeper into every sheet a tap opens (`--depth=2`). Per tap it
+   reports JavaScript errors, dead buttons (nothing changed at all), taps that cannot land (something on top), raw
+   NaN/undefined and new UI-audit findings, with a screenshot each. Build once (`node scripts/build-app.mjs`) and run
+   the four combinations (phone/desktop x light/dark) as four processes; together about 1,5 hour on 4 cores. Do not
+   rebuild `dist/` while it runs (it serves the files from there): verify fixes in a copy of the repo.
+3c. **Do the real tasks.** `node .claude/skills/bug-jager/scripts/flows.mjs bug-jager-uitvoer --no-build` (add
+   `--scheme=dark --width=320`) makes and sends an invoice, registers a payment, books a cost with btw, removes one,
+   adds a trip (heen en terug), a client, a service and a bank line and links it, searches, swipes, scrolls, opens every
+   Instellingen page and switches to dark, and checks the result in the data. `ok`/`FOUT` per step plus screenshots.
+   A FOUT can be the script (a changed label); look at the screenshot before you call it a bug.
 4. **Explore by hand** with a short Playwright script per flow (phone 390x844, `hasTouch:true`, the fixture from
    `tests/lib/app-fixture.mjs`, URL flags `?gevoel=1&handig=1&klopt=1&motion=1&premium=1&vegen=1`, otherwise the app
    layers stay off in test mode). Do real tasks end to end: make and send an invoice, add a cost, scan a receipt, match
@@ -53,6 +65,11 @@ Severity and categories: see `references/issue-taxonomy.md`. Aim for 5-15 well-p
 - Contrast on the glass band over the gradient: axe cannot compute a gradient background.
 - Date inputs show US format in headless Chromium only; on the iPhone they are Dutch.
 - "Testmodus · lokaal" badge: that is the fixture, not the real app.
+- Swipe peek copies of the page are `#content.bk-peek` (same id on purpose, inert): select `#content:not(.bk-peek)`.
+- "Factuurnummer bestaat al" in a test: the fixture has 2026-0001/0002 but `state.meta.nextInvoice` 1; set it to 3.
+  Live numbers come from the server (`reserve_invoice_number`).
+- Removing a cost in a closed btw quarter asks first and then has no "Ongedaan maken"; that is on purpose.
+- klik-alles "dead" on a field label, a radio that is already chosen or a disabled-looking row: check the picture.
 
 ## After fixing bugs: approve the new look
 
