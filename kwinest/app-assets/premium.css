@@ -138,3 +138,6 @@ html.bk-premium .bk-actions .global-search-item strong::before{content:"";displa
   html.bk-premium .bk-odo-col,html.bk-premium .bk-done-dot{animation:none}
   html.bk-premium .party-avatar img,html.bk-premium :is(.document-viewer,.doc-thumb,.receipt-photo) img{transition:none}
 }
+
+/* Premium 41: Nu actief label next to this device */
+#mainApp .settings-device-now{font-size:13px;font-weight:600;color:#137A3E;white-space:nowrap}
