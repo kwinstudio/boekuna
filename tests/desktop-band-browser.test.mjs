@@ -55,6 +55,9 @@ try{
     const {context,page}=await openApp(1440,theme);
     for(const p of ['dashboard','invoices','expenses','vat']){
       await page.evaluate(p=>navigate(p),p);await page.waitForTimeout(250);
+      // Buttons animate their colour after the theme switch (WebKit is slower): let the + settle before reading it.
+      const want=theme?'rgb(76, 155, 255)':'rgb(10, 102, 216)';
+      await page.waitForFunction(w=>getComputedStyle(document.getElementById('quickNew')).backgroundColor===w,want,{timeout:3000}).catch(()=>{});
       const l=await look(page);
       const label=p+' '+(theme||'light')+' '+JSON.stringify(l);
       assert.match(l.bandImg,/gradient/,'Band painted (titanium: a soft glow): '+label);
