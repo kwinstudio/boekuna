@@ -60,9 +60,9 @@ try{
     assert.ok(seconds(during.d)<=0.3,'Sheet slide '+during.d);
     await page.waitForFunction(()=>!document.querySelector('#modalRoot .modal.sheet-entering'),null,{timeout:2000});
     assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('#modalRoot .modal-body')).overflowY),'auto','The sheet scrolls once it is in place');
-    // Btw chips: round, no white square behind them.
-    const chip=await page.evaluate(()=>{const l=document.querySelector('#modalRoot .expense-form label.choice-chip'),m=document.querySelector('#modalRoot .expense-form .choice-chip-more');return [getComputedStyle(l).backgroundColor,m?getComputedStyle(m).backgroundColor:'rgba(0, 0, 0, 0)']});
-    assert.deepEqual(chip,['rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)']);
+    // Btw chips: round capsules (titanium.css, Kwin 2026-12-13), never a square behind them; the "more" chip looks the same.
+    const chip=await page.evaluate(()=>{const l=document.querySelector('#modalRoot .expense-form label.choice-chip'),m=document.querySelector('#modalRoot .expense-form .choice-chip-more')||l;const r=e=>parseFloat(getComputedStyle(e).borderTopLeftRadius);return {round:r(l)>=16&&r(m)>=16,same:getComputedStyle(l).backgroundColor===getComputedStyle(m).backgroundColor}});
+    assert.deepEqual(chip,{round:true,same:true},'Btw chips '+JSON.stringify(chip));
     await page.evaluate(()=>closeModal());
     await context.close();
   }

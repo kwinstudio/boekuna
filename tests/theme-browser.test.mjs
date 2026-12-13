@@ -175,9 +175,9 @@ try{
     if(viewport.width===1440){
       await page.evaluate(()=>navigate('reports'));await page.waitForTimeout(200);
       const bars=await page.evaluate(()=>['sales','costs','profit'].map(k=>{const el=document.querySelector('.bar.'+k+',.legend-dot.'+k);return el?getComputedStyle(el).backgroundColor:null}).filter(Boolean));
-      // strak.css (Kwin 2026-12-12): the series are three greys in Dark Mode, each one distinct and none a light surface.
+      // titanium.css (Kwin 2026-12-13): omzet blue, kosten grey, winst green in Dark Mode, each one distinct and none a light surface.
       assert.equal(new Set(bars).size,bars.length,'chart series stay distinct: '+bars.join(' '));
-      for(const c of bars)assert.ok(['rgb(142, 142, 147)','rgb(58, 58, 60)','rgb(99, 99, 102)'].includes(c),'chart colours follow strak.css: '+c);
+      for(const c of bars)assert.ok(['rgb(76, 155, 255)','rgb(110, 113, 120)','rgb(76, 216, 142)'].includes(c),'chart colours follow titanium.css: '+c);
       const surface=await page.evaluate(()=>getComputedStyle(document.querySelector('#mainApp .card')).backgroundColor);
       assert.notEqual(surface,'rgb(0, 0, 0)','cards are charcoal, never pure black');
     }

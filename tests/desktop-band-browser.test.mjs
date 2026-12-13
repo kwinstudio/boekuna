@@ -57,12 +57,12 @@ try{
       await page.evaluate(p=>navigate(p),p);await page.waitForTimeout(250);
       const l=await look(page);
       const label=p+' '+(theme||'light')+' '+JSON.stringify(l);
-      assert.match(l.bandImg,/linear-gradient/,'Band painted: '+label);
+      assert.match(l.bandImg,/gradient/,'Band painted (titanium: a soft glow): '+label);
       assert.ok(l.kTop!=null&&l.bandH>l.kTop+20&&l.bandH<l.kBottom-20,'Band ends inside the first row of numbers: '+label);
-      assert.equal(l.h1,'rgb(255, 255, 255)','Title white on the band: '+label);
-      assert.equal(l.nieuw,theme?'rgba(255, 255, 255, 0.24)':'rgb(255, 255, 255)','Nieuw is a white pill (bright glass in Donker): '+label);
-      assert.equal(l.topbar,'rgba(0, 0, 0, 0)','Top bar sits on the band: '+label);
-      assert.equal(l.card,'20px','Blocks have 20px corners (strak.css, one card radius): '+label);
+      assert.equal(l.h1,theme?'rgb(242, 242, 244)':'rgb(17, 17, 19)','Title ink on the titanium glow: '+label);
+      assert.equal(l.nieuw,theme?'rgb(76, 155, 255)':'rgb(10, 102, 216)','Nieuw is the one blue (titanium, Kwin 2026-12-13): '+label);
+      assert.match(l.topbar,/\/ 0\.94\)$/,'Top bar is near-opaque titanium (no blur: the fixed + would stick to it): '+label);
+      assert.equal(l.card,'26px','Blocks have 26px corners (titanium.css, one card radius): '+label);
       assert.equal(l.content,'rgba(0, 0, 0, 0)','Content lets the band show: '+label);
     }
     // Settings has no numbers: the band ends under the title and the menu starts below it.

@@ -102,7 +102,7 @@ try{
   // An old choice on the account or this device paints nothing any more.
   await page.evaluate(()=>{localStorage.setItem('boekuna-band','oceaan');state.meta.band='oceaan';state.meta.sfeer='marmer';render()});
   assert.equal(await page.evaluate(()=>'band' in document.documentElement.dataset||'sfeer' in document.documentElement.dataset),false);
-  assert.equal(await page.locator('#content .r1d-hero').evaluate(el=>getComputedStyle(el).getPropertyValue('--r1d-top').trim()),'#0A0A0A','One colour everywhere (huisstijl D, Kwin 2026-11-06)');
+  assert.equal(await page.locator('#content .r1d-hero').evaluate(el=>getComputedStyle(el).getPropertyValue('--r1d-top').trim()),'#B9BCC3','One colour everywhere (titanium, Kwin 2026-12-13)');
   // Instellingen > App keeps only Weergave (Automatisch, Licht, Donker): no colour or photo choice.
   await page.evaluate(()=>navigate('settings'));
   await page.locator('.settings-nav-item[data-settings-open="app"]').click();
@@ -134,10 +134,10 @@ try{
   await page.mouse.move(1,1);
   // Buttons animate their colour, so each check waits for the transition to land.
   const settles=async(loc,prop,value,msg)=>{const el=await loc.elementHandle();try{await page.waitForFunction(([e,p,v])=>getComputedStyle(e)[p]===v,[el,prop,value],{timeout:4000})}catch(e){}assert.equal(await loc.evaluate((e,p)=>getComputedStyle(e)[p],prop),value,msg)};
-  await settles(primary,'backgroundColor',rgb('#0A0A0A'),'the black primary button (huisstijl D)');
-  await settles(page.locator('#mobileBottomNav .mobile-bottom-nav-item.active span').first(),'color',rgb('#0A0A0A'),'the active tab is ink on the white bar');
+  await settles(primary,'backgroundColor',rgb('#0A66D8'),'the blue primary button (titanium, Kwin 2026-12-13)');
+  await settles(page.locator('#mobileBottomNav .mobile-bottom-nav-item.active span').first(),'color',rgb('#0A66D8'),'the active tab is the one blue on the glass bar');
   const canvas=()=>page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage);
-  assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),rgb('#F5F5F7'),'the page is light');
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),rgb('#F2F2F4'),'the page is light');
   assert.doesNotMatch(await canvas(),/sfeer-/,'no photo');
   assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed','the colour stays put while the page scrolls');
   assert.ok(!generated.includes("localStorage.getItem('boekuna-sfeer')")&&!generated.includes("localStorage.getItem('boekuna-band')"),'the boot script no longer paints a band or photo');
