@@ -109,7 +109,7 @@ try{
     assert.ok(hero.left===0&&hero.right===390&&Math.abs(hero.top)<=1,'The band runs edge to edge, from the very top behind the top bar: '+JSON.stringify(hero));
     // Kwin 2026-11-05 (kleur C, "inkt met een groene gloed"): the page is light, the colour lives only in the band: ink with a
     // green glow under an ink top bar.
-    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(245, 245, 247)','The screen is light (huisstijl D)');
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(242, 242, 244)','The screen is light (titanium, Kwin 2026-12-13)');
     assert.match(hero.bg,/radial-gradient/,'The band is ink with a glow');
     assert.equal(hero.barBg,'rgba(0, 0, 0, 0)','The top bar lets the band through');
     assert.ok(hero.pickTop>=hero.winstBottom&&hero.pickRight<=390,'The period button sits under Winst: '+JSON.stringify(hero));
@@ -147,7 +147,7 @@ try{
     for(const route of ['invoices','expenses','bank','vat','reports']){
       await page.evaluate(r=>navigate(r),route);
       const tiles=await page.locator('.product-kpis .product-kpi').evaluateAll(list=>list.map(el=>({dot:el.dataset.kpiDot||'',hero:el.classList.contains('kpi-hero'),band:!!el.closest('.r1d-hero'),radius:getComputedStyle(el).borderTopLeftRadius,icon:getComputedStyle(el.querySelector('.product-kpi-icon')).display})));
-      assert.ok(tiles.length&&tiles.every(t=>t.dot&&(t.hero?t.band&&t.radius==='0px':t.radius==='20px')&&t.icon==='none'),route+' tiles share one style (strak.css: one card radius 20; the hero number sits in the band): '+JSON.stringify(tiles));
+      assert.ok(tiles.length&&tiles.every(t=>t.dot&&(t.hero?t.band&&t.radius==='0px':t.radius==='26px')&&t.icon==='none'),route+' tiles share one style (titanium.css: one card radius 26; the hero number sits in the band): '+JSON.stringify(tiles));
       if(['bank','vat'].includes(route))assert.equal(tiles.filter(t=>t.hero).length,1,route+' has one light-blue block on top');
       // Kwin 2026-10-21 (Rapportages B): the winst is the big number with a line over the year above the tiles.
       if(route==='reports')assert.equal(await page.locator('#content :is(.report-story,.r1d-story-hero) .report-story-amount').count(),1,'reports opens with the winst story (the total sits in the band on a phone)');
@@ -199,7 +199,7 @@ try{
     // Kwin 2026-10-23 (R1D as picked): the overview is light grey with white cards; menu and search are round buttons on the green.
     // Kwin 2026-10-24: the band colour is now the whole screen, so the page itself is see-through over it.
     assert.equal(await bg('#content'),'rgba(0, 0, 0, 0)','The overview lets the screen colour through on a phone');
-    assert.equal(await page.locator('#mobileMenu').evaluate(el=>getComputedStyle(el).borderTopWidth+'|'+getComputedStyle(el).backgroundColor),'0px|rgba(255, 255, 255, 0.12)','Menu is a round button on the green band');
+    assert.equal(await page.locator('#mobileMenu').evaluate(el=>getComputedStyle(el).borderTopWidth+'|'+getComputedStyle(el).backgroundColor),'1px|rgba(255, 255, 255, 0.78)','Menu is a round glass button with a hairline (titanium, Kwin 2026-12-13)');
     assert.equal(await page.locator('.calm-list').isVisible(),true,'One calm list under the Winst block');
     const todo=page.locator('#content .dashboard-attention-item').first();
     if(await todo.count()){
@@ -208,7 +208,7 @@ try{
     }
     await page.evaluate(()=>navigate('invoices'));
     await page.locator('.mobile-card-list .mobile-card-row').first().waitFor();
-    assert.equal(await page.locator('#content .workspace-table').evaluate(el=>getComputedStyle(el).borderTopWidth),'0px','No frame around the list');
+    assert.ok(parseFloat(await page.locator('#content .workspace-table').evaluate(el=>getComputedStyle(el).borderTopWidth))<=1,'No heavy frame around the list: at most the glass hairline (titanium, Kwin 2026-12-13)');
     assert.equal(await page.locator('.mobile-card-list .mobile-card-group').first().evaluate(el=>getComputedStyle(el).textTransform),'none','Day headers in normal letters');
     await page.evaluate(()=>navigate('documents'));
     const mains=await page.locator('#content :is(.product-page-actions,.page-head) .btn.primary').evaluateAll(nodes=>nodes.filter(el=>el.getBoundingClientRect().height>0).length);

@@ -144,9 +144,13 @@ async function noDecorativeShadows(page,label){
   const shadows=await page.evaluate(()=>{
     const roots=[document.getElementById('mainApp'),document.getElementById('mobileBottomNav'),document.getElementById('modalRoot'),document.querySelector('#authRoot .auth-root')].filter(Boolean);
     const nodes=roots.flatMap(root=>[root,...root.querySelectorAll('*')]);
-    return nodes.filter((el,index)=>nodes.indexOf(el)===index).filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&!el.matches(':focus,:focus-visible')}).map(el=>({tag:el.tagName,className:String(el.className||''),shadow:getComputedStyle(el).boxShadow}));
+    return nodes.filter((el,index)=>nodes.indexOf(el)===index).filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&!el.matches(':focus,:focus-visible')}).map(el=>({tag:el.tagName,className:String(el.className||''),shadow:getComputedStyle(el).boxShadow,floating:el.matches('#quickNew,#mobileBottomNav,#modalRoot .modal')}));
   });
-  const offenders=shadows.filter(item=>item.shadow!=='none');
+  // Titanium glass (Kwin 2026-12-13, "zoals Apple"): a light inset rim and a very soft lift are part of the material.
+  // Anything heavier is decoration, except on what really floats (the +, the tab bar, a sheet).
+  const layers=v=>v.split(/,(?![^()]*\))/).map(x=>x.trim());
+  const soft=layer=>/inset/.test(layer)||(()=>{const a=layer.match(/rgba?\(([^)]*)\)/);const alpha=a?(a[1].split(',')[3]===undefined?1:parseFloat(a[1].split(',')[3])):1;return alpha<=0.12})();
+  const offenders=shadows.filter(item=>item.shadow!=='none'&&!item.floating&&!layers(item.shadow).every(soft)).map(({floating,...item})=>item);
   assert.deepEqual(offenders,[],label+' decorative shadows: '+JSON.stringify(offenders));
 }
 async function reportA4State(page,label){
@@ -214,8 +218,8 @@ try{
       assert.match(appFont,/-apple-system|Segoe UI|Roboto/,browserName+' app must use the platform system-font stack');
       assert.doesNotMatch(appFont,/Boekuna Inter|Boekuna Space/,browserName+' app must not use legacy webfonts as its primary UI font');
       assert.match(headingFont,/-apple-system|Segoe UI|Roboto/,browserName+' headings must use the same native system stack');
-      assert.equal(await page.locator('#sidebar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
-      assert.equal(await page.locator('.nav-item.active').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(240, 240, 242)');
+      assert.equal(await page.locator('#sidebar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(255, 255, 255, 0.78)'); // titanium glass (Kwin 2026-12-13)
+      assert.equal(await page.locator('.nav-item.active').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(10, 102, 216, 0.1)'); // titanium: the active page is a soft blue tint
       const semanticColours=await page.evaluate(()=>{
         const probe=document.createElement('div');
         probe.id='semanticColourProbe';
@@ -230,8 +234,8 @@ try{
       assert.equal(semanticColours.warning.color,'rgb(180, 83, 9)',browserName+' warning must use amber');
       assert.equal(semanticColours.error.color,'rgb(194, 54, 43)',browserName+' error must use red');
       assert.equal(semanticColours.info.color,'rgb(37, 99, 235)',browserName+' info must use blue');
-      assert.equal(semanticColours.primary.background,'rgb(10, 10, 10)',browserName+' primary action must use huisstijl D ink');
-      assert.equal(semanticColours.primary.color,'rgb(255, 255, 255)',browserName+' ink primary action must use white text');
+      assert.equal(semanticColours.primary.background,'rgb(10, 102, 216)',browserName+' primary action must use the one titanium blue');
+      assert.equal(semanticColours.primary.color,'rgb(255, 255, 255)',browserName+' blue primary action must use white text');
       const dashboardLabels=await page.locator('.dashboard-kpi-label').allTextContents();
       assert.deepEqual(dashboardLabels.filter((_,i)=>i!==3),['Winst','Omzet','Kosten','Nog te ontvangen']);
       assert.match(dashboardLabels[3],/^Btw (apartzetten|Q[1-4] (apartzetten|betalen|terug))$/);
@@ -249,9 +253,9 @@ try{
         profitLegend:getComputedStyle(document.querySelector('.dashboard-chart-card .chart-legend .legend-dot.profit')).backgroundColor
       }));
       assert.deepEqual(dashboardChartColours,{
-        sales:'rgb(10, 10, 10)',costs:'rgb(199, 199, 204)',profit:'rgb(110, 110, 115)',
-        salesLegend:'rgb(10, 10, 10)',costsLegend:'rgb(199, 199, 204)',profitLegend:'rgb(110, 110, 115)'
-      },browserName+' dashboard chart uses the strak.css series: ink omzet, light grey kosten, mid grey winst');
+        sales:'rgb(10, 102, 216)',costs:'rgb(138, 141, 148)',profit:'rgb(31, 122, 74)',
+        salesLegend:'rgb(10, 102, 216)',costsLegend:'rgb(138, 141, 148)',profitLegend:'rgb(31, 122, 74)'
+      },browserName+' dashboard chart uses the titanium series: blue omzet, grey kosten, green winst');
       assert.deepEqual(await page.locator('.dashboard-summary-title').allTextContents(),['Administratie','Vraag Boekuna','Nieuwe factuur']);
       await noOverflow(page,browserName+' desktop dashboard');
       await axe(page,browserName+' desktop dashboard');
@@ -279,9 +283,9 @@ try{
       await page.getByRole('heading',{name:'Inkomsten'}).waitFor();
       const invoicePrimary=page.getByRole('button',{name:/Nieuwe factuur|Factuur maken/});
       assert.ok(await invoicePrimary.isVisible());
-      // Desktop keuze A (Kwin 2026-10-28): the page's main button sits on the green band as a white pill with deep green text.
-      assert.equal(await invoicePrimary.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
-      assert.equal(await invoicePrimary.evaluate(el=>getComputedStyle(el).color),'rgb(10, 10, 10)');
+      // Titanium (Kwin 2026-12-13): the page's main button is the one blue capsule with white text, like everywhere else.
+      assert.equal(await invoicePrimary.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(10, 102, 216)');
+      assert.equal(await invoicePrimary.evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)');
       assert.notEqual(await page.locator('.product-kpi-icon').first().evaluate(el=>getComputedStyle(el).display),'none','Desktop product KPI icons must remain visible');
       assert.equal(await page.getByRole('button',{name:'Factuur maken',exact:true}).count(),1,browserName+' Inkomsten primary action');
       assert.equal(await page.getByRole('button',{name:'Factuur uploaden',exact:true}).count(),1,browserName+' Inkomsten secondary action');
@@ -384,14 +388,14 @@ try{
             profitLegend:getComputedStyle(document.querySelector('.report-result-card .chart-legend .legend-dot.profit')).backgroundColor
           }));
           assert.deepEqual(reportChartColours,{
-            sales:'rgb(10, 10, 10)',costs:'rgb(199, 199, 204)',profit:'rgb(110, 110, 115)',
-            salesLegend:'rgb(10, 10, 10)',costsLegend:'rgb(199, 199, 204)',profitLegend:'rgb(110, 110, 115)'
-          },browserName+' reports chart uses the strak.css series: ink omzet, light grey kosten, mid grey winst');
+            sales:'rgb(10, 102, 216)',costs:'rgb(138, 141, 148)',profit:'rgb(31, 122, 74)',
+            salesLegend:'rgb(10, 102, 216)',costsLegend:'rgb(138, 141, 148)',profitLegend:'rgb(31, 122, 74)'
+          },browserName+' reports chart uses the titanium series: blue omzet, grey kosten, green winst');
           const categoryCostColours=await page.locator('.category-row .progress span').evaluateAll(nodes=>nodes.filter(el=>!el.closest('.report-customers-card')).map(el=>getComputedStyle(el).backgroundColor));
           // strak.css (2026-12-12): omzet per klant is ink, the cost categories use the kosten grey.
           assert.ok(categoryCostColours.length>0,browserName+' reports category costs must render a progress bar');
           for(const colour of categoryCostColours){
-            assert.equal(colour,'rgb(199, 199, 204)',browserName+' reports category cost progress must use the kosten colour');
+            assert.equal(colour,'rgb(138, 141, 148)',browserName+' reports category cost progress must use the kosten colour');
             assert.ok(!['rgb(99, 212, 113)','rgb(37, 99, 235)','rgb(180, 83, 9)','rgb(194, 54, 43)'].includes(colour),browserName+' reports category cost progress must not use brand or semantic status colours');
           }
         }
@@ -527,7 +531,7 @@ try{
         const activeMobileStyle=await activeMobileNav.evaluate(el=>{const s=getComputedStyle(el),label=getComputedStyle(el.querySelector('span'));return {background:s.backgroundColor,color:label.color,boxShadow:s.boxShadow,borderTopWidth:s.borderTopWidth,fontWeight:label.fontWeight}});
         assert.equal(activeMobileStyle.background,'rgba(0, 0, 0, 0)',browserName+' mobile '+width+' active destination has no block behind it');
         // Kwin 2026-11-05 (kleur C): the bar is a white glass pill; the open page is ink, the others grey.
-        assert.equal(activeMobileStyle.color,'rgb(10, 10, 10)',browserName+' mobile '+width+' active destination label is ink on the white bar');
+        assert.equal(activeMobileStyle.color,'rgb(10, 102, 216)',browserName+' mobile '+width+' active destination label is the one blue on the glass bar');
         assert.equal(activeMobileStyle.boxShadow,'none',browserName+' mobile '+width+' active destination must not use a decorative shadow');
         assert.equal(activeMobileStyle.borderTopWidth,'0px',browserName+' mobile '+width+' active destination has no line on top');
         assert.ok(Number.parseInt(activeMobileStyle.fontWeight,10)>=700,browserName+' mobile '+width+' active destination must retain a font-weight selection cue');
