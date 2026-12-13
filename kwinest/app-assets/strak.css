@@ -67,11 +67,11 @@ html body #mainApp#mainApp#mainApp#mainApp #content :is(.report-bar.omzet,.chart
   /* Tiles: label 13 grey, number 28 ink, no coloured dot. */
   html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bento .calm-label{font-size:13px!important;font-weight:600!important;color:var(--s-grey)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bento .calm-label::before{display:none!important}
-  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bento .calm-value{font-size:28px!important;font-weight:700!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-bento .calm-value{font-size:28px!important;font-weight:700!important;color:var(--s-ink)!important}
   /* Group / section titles: one style (Recent, Je bedrijf, Eerder deze week, Meer cijfers...). */
   html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent h2,.mobile-card-group,.settings-center-group-label){font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--s-grey)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-group-label{margin:20px 4px 8px!important}
-  html body #mainApp#mainApp#mainApp#mainApp #content :is(.card h2,.dashboard-start h2,.report-story h2){font-size:17px!important;font-weight:600!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.card h2,.dashboard-start h2,.report-story h2){font-size:17px!important;font-weight:600!important;color:var(--s-ink)!important}
 
   /* ---------- One list row ---------- */
   html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-row,.mobile-card-row){min-height:60px!important}
@@ -79,13 +79,13 @@ html body #mainApp#mainApp#mainApp#mainApp #content :is(.report-bar.omzet,.chart
   html body #mainApp#mainApp#mainApp#mainApp #content .mobile-card-row .mobile-card-main{min-height:40px!important}
   html body #mainApp#mainApp#mainApp#mainApp #content .vk-bulk-start .link-btn{font-size:13px!important;color:var(--s-grey)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-row,.mobile-card-main) .party-avatar{width:36px!important;height:36px!important;min-width:36px!important;font-size:12px!important}
-  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-text strong,.mobile-card-title){font-size:16px!important;font-weight:600!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-text strong,.mobile-card-title){font-size:16px!important;font-weight:600!important;color:var(--s-ink)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-text>span,.mobile-card-sub,.mobile-card-meta){font-size:13px!important;font-weight:400!important;color:var(--s-grey)!important}
-  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-amount,.mobile-card-value){font-size:16px!important;font-weight:600!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-amount,.mobile-card-value){font-size:16px!important;font-weight:600!important;color:var(--s-ink)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-recent-amount.is-in){color:var(--s-good)!important}
   /* Settings rows: ink labels like every other list, 16/400; status text grey. */
   html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row{min-height:52px!important}
-  html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row :is(.settings-nav-copy,.settings-nav-copy strong){font-size:16px!important;font-weight:400!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row :is(.settings-nav-copy,.settings-nav-copy strong){font-size:16px!important;font-weight:400!important;color:var(--s-ink)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row :is(svg,.settings-nav-chevron,.settings-center-status){color:var(--s-grey)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content .settings-center-row .settings-center-status{font-size:13px!important;font-weight:400!important}
 
@@ -96,12 +96,12 @@ html body #mainApp#mainApp#mainApp#mainApp #content :is(.report-bar.omzet,.chart
   html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-meter,.dashboard-start-meter,.gv-calm-meter,.progress){background:var(--s-fill)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content :is(.r1d-meter,.r1d-meter.is-free,.dashboard-start-meter,.gv-calm-meter) i{background:var(--s-chart)!important}
   /* "Te ontvangen" is money that is coming: ink, not red. Red is only for what is late (its own alert above). */
-  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-tile.has-attention .calm-value{color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content .r1d-tile.has-attention .calm-value{color:var(--s-ink)!important}
   html body #mainApp#mainApp#mainApp#mainApp #content .r1d-alert-dot{background:var(--s-bad)!important}
   /* Done / check marks: ink tick on a grey circle. */
-  html body #mainApp#mainApp#mainApp#mainApp #content :is(.gv-calm-icon,.dashboard-start-num.is-done){background:var(--s-fill)!important;color:var(--s-chart)!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.gv-calm-icon,.dashboard-start-num.is-done){background:var(--s-fill)!important;color:var(--s-ink)!important}
   /* Text links: ink, never green. */
-  html body #mainApp#mainApp#mainApp#mainApp #content :is(.link-btn,.gv-calm-plan,.dashboard-start-hide){color:var(--s-chart)!important;font-weight:600!important}
+  html body #mainApp#mainApp#mainApp#mainApp #content :is(.link-btn,.gv-calm-plan,.dashboard-start-hide){color:var(--s-ink)!important;font-weight:600!important}
   /* Status dots next to amounts: gone; a late item says it in red text where it matters. */
   html body #mainApp#mainApp#mainApp#mainApp #content .mobile-card-side :is(.status-dot,.mobile-card-dot,.dot){display:none!important}
 
@@ -251,3 +251,24 @@ html body #modalRoot#modalRoot#modalRoot .invoice-check-head strong{font-size:15
 html body #modalRoot#modalRoot#modalRoot .badge{font-size:13px!important;font-weight:600!important}
 html body #modalRoot#modalRoot#modalRoot :is(.invoice-totals,.totals) span{font-size:15px!important;font-weight:400!important}
 html body #modalRoot#modalRoot#modalRoot :is(.invoice-totals,.totals) strong{font-size:16px!important;font-weight:700!important}
+
+/* ---------- UI-foutjes 2026-12-13 ---------- */
+/* Phone menu: the header's menu button and the round + painted through the open drawer (same z-index, later in the page).
+   The open drawer now lies above them; sheets (90) stay on top. */
+@media(max-width:820px){
+  html body.mobile-drawer-open #mainApp#mainApp .sidebar.open{z-index:70!important}
+}
+/* Dark: the generated dark theme turned the band's white glass into dark glass, so on the black band the round
+   shortcuts and the period pill lost their circle. The band is dark in both themes, so it keeps the same glass. */
+html[data-theme="dark"] body #mainApp#mainApp#mainApp#mainApp #content .r1d-hero .r1d-action-icon,
+html[data-theme="dark"] body #mainApp#mainApp#mainApp#mainApp #content .r1d-hero .period-seg-select{background:rgba(255,255,255,.12)!important}
+html[data-theme="dark"] body #mainApp#mainApp#mainApp#mainApp #content .r1d-hero .r1d-action:active .r1d-action-icon{background:rgba(255,255,255,.22)!important}
+/* Ritten: the kilometre block was pale blue (blue is not in the system): a plain card like every block. */
+html body #mainApp#mainApp#mainApp#mainApp #content .trip-duo{background:var(--s-surface)!important;border-radius:var(--s-r-card)!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .trip-duo>div+div{border-left:1px solid var(--s-line)!important}
+/* "Vast moment kiezen" was a 16 px high tap target: a 44 px finger area, same look. */
+html body #mainApp#mainApp#mainApp#mainApp #content .gv-calm-plan{min-height:44px!important;display:inline-flex!important;align-items:center!important;margin:-10px 0 -10px!important}
+/* Data & export: the period choice is as wide as the buttons under it. */
+html body #mainApp#mainApp#mainApp#mainApp #content .settings-export-period :is(.financial-period-control,select){display:block!important;width:100%!important;max-width:none!important}
+/* Light grey #8A949C under-text (3:1 on white) on Ritten & uren and the computer's "Zo begin je": the system grey, readable. */
+html body #mainApp#mainApp#mainApp#mainApp #content :is(.trip-hours-text span,.dashboard-start-text>span,.dashboard-start>p){color:var(--s-grey)!important}

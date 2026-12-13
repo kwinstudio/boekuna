@@ -61,6 +61,13 @@ html.bk-premium .bk-member-mark{font-weight:600;font-size:17px;letter-spacing:-.
 html.bk-premium .bk-member-mark i{color:var(--bk-dot);font-style:normal}
 html.bk-premium .bk-member-line{font-size:13px;color:#A1A1A6;text-align:right}
 html[data-theme="dark"].bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .settings-profile-card.bk-member-card{background:#1C1C1E!important;box-shadow:inset 0 0 0 .5px #3A3A3C!important}
+/* UI-foutjes 2026-12-13: on the computer the card's avatar and text had no layout of their own (those rules are phone-only),
+   so "FQ" was a bare square and the e-mail ran into the name. Same layout as on the phone, and no grey frame. */
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .settings-profile-card.bk-member-card{border:0!important;border-radius:20px!important;text-align:left;cursor:pointer;font:inherit}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card .settings-profile-avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:17px;font-weight:600}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card .settings-profile-text{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card .settings-profile-text strong{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.bk-premium body #mainApp#mainApp#mainApp#mainApp#mainApp #content .bk-member-card .settings-profile-text span{font-size:13px;overflow-wrap:anywhere}
 
 /* ---------- 38. Alles bewaard ---------- */
 html.bk-premium #content .bk-saved{margin:20px 0 8px;text-align:center;font-size:13px;color:var(--s-grey,#6E6E73)}
