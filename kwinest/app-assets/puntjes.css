@@ -101,3 +101,9 @@ html body #mainApp#mainApp#mainApp#mainApp #content .phone-add-row,html body #ma
 }
 /* Cashflow bars: the one green. */
 html body #mainApp#mainApp#mainApp#mainApp #content .forecast-track>span{background:var(--t-good)!important}
+/* UI guard (2026-12-13, tests/ui-guard-phone-browser.test.mjs): "Nieuwe klant" on its grey chip had 4.2:1 contrast (needs 4.5),
+   so a slightly deeper blue there in light mode; the tappable amount on a list row ("tik om te wisselen") was 20 px tall,
+   below the 24 px minimum, so a larger hit area that does not move anything. */
+html:not([data-theme="dark"]) body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .mobile-new-customer{color:#0A5CC4!important}
+html:not([data-theme="dark"]) body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .mobile-new-customer :is(svg,.icon){color:#0A5CC4!important}
+html body #mainApp#mainApp#mainApp#mainApp #content .mobile-card-value.bk-money{display:inline-block;padding-block:3px;margin-block:-3px}

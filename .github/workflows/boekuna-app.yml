@@ -45,6 +45,10 @@ on:
       - "kwinest/app-assets/klopt.*"
       - "kwinest/app-assets/puntjes.css"
       - "tests/puntjes-browser.test.mjs"
+      - "tests/ui-guard-phone-browser.test.mjs"
+      - "tests/lib/ui-audit.mjs"
+      - "tests/visual-baselines/**"
+      - ".claude/skills/bug-jager/**"
       - "tests/ui-trucs-browser.test.mjs"
       - "kwinest/app-assets/premium.*"
       - "tests/premium-browser.test.mjs"
@@ -319,6 +323,17 @@ jobs:
         run: |
           node tests/puntjes-browser.test.mjs
           BOOKUNA_BROWSER=webkit node tests/puntjes-browser.test.mjs
+      - name: UI guard (afgesneden tekst, overlap, tikvlakken, axe, schermfoto's gelijk aan de goedgekeurde) — Chromium and WebKit
+        run: |
+          node tests/ui-guard-phone-browser.test.mjs
+          BOOKUNA_BROWSER=webkit node tests/ui-guard-phone-browser.test.mjs
+      - name: Upload UI guard pictures (actual-*.png, diff-*.png, report.txt)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-guard
+          path: tests/artifacts/ui-guard/
+          if-no-files-found: ignore
       - name: UI-trucs (één naam per actie, filterknop, te laat, vrij te besteden, vraagblad, titel bij scrollen, blad omlaag, historie) — Chromium and WebKit
         run: |
           node tests/ui-trucs-browser.test.mjs
