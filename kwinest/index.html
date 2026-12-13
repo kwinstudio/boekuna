@@ -4818,7 +4818,12 @@ const PHONE_BAND_ACTIONS={
  contacts:()=>[['Relatie','i-users','newContact()']],
  services:()=>[['Dienst','i-plus','newService()']],
  trips:()=>[['Rit','i-car','newTrip()']],
- hours:()=>[['Uren','i-clock','newHour()']]
+ hours:()=>[['Uren','i-clock','newHour()']],
+ // UI-foutjes 2026-12-13: these pages kept their only button in the hidden page head on the phone, so it was unreachable
+ // (Boekingen's even lay under the filter chip). Their band now carries it like every other page.
+ bookings:()=>[['Boeking','i-plus','newBooking()']],
+ cashflow:()=>[['Gepland','i-plus','newPlannedCash()']],
+ insights:()=>typeof openAskBoekuna==='function'?[['Vraag Boekuna','i-search','openAskBoekuna()']]:[]
 };
 function phoneBandActionsHtml(list){return list.length?'<div class="r1d-actions">'+list.map(([label,iconId,call])=>'<button type="button" class="r1d-action" onclick="'+call+'"><span class="r1d-action-icon" aria-hidden="true">'+icon(iconId)+'</span><span>'+esc(label)+'</span></button>').join('')+'</div>':''}
 function applyPhoneBand(content){

@@ -1,1 +1,3 @@
-.boekuna-backups/\n*.backup\ndist/
+.boekuna-backups/
+*.backup
+dist/
