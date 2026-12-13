@@ -222,7 +222,9 @@ try{
     await page.evaluate(()=>{navigate('invoices');window.scrollTo(0,0)});
     await page.waitForFunction(()=>!document.documentElement.classList.contains('bk-compact'));
     assert.equal(await page.locator('#pageTitle').evaluate(el=>getComputedStyle(el).opacity),'0');
-    await page.evaluate(()=>{state.invoices=state.invoices.concat(Array.from({length:12},(_,n)=>({id:'x'+n,number:'2026-01'+n,status:'paid',kind:'invoice',customerId:'c2',issueDate:today(),dueDate:today(),lines:[{desc:'Werk',qty:1,unit:10,vat:21}],payments:[{date:today(),amount:12.1}]})));render();window.scrollTo({top:420,behavior:'instant'})});
+    await page.evaluate(()=>{state.invoices=state.invoices.concat(Array.from({length:12},(_,n)=>({id:'x'+n,number:'2026-01'+n,status:'paid',kind:'invoice',customerId:'c2',issueDate:today(),dueDate:today(),lines:[{desc:'Werk',qty:1,unit:10,vat:21}],payments:[{date:today(),amount:12.1}]})));render()});
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    await page.evaluate(()=>window.scrollTo({top:420,behavior:'instant'}));
     await page.waitForFunction(()=>document.documentElement.classList.contains('bk-compact'));
     // Since 2026-12-13 the bar slides away while you scroll down and is back as soon as you scroll up a little.
     await page.waitForFunction(()=>document.documentElement.classList.contains('bk-bar-away'));
