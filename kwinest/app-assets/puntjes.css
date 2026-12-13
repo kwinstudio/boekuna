@@ -144,4 +144,6 @@ html[data-theme="dark"] body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot 
 html:root:root{--app-focus:var(--t-accent)}
 /* Sheets and pop-ups: the sticky title and the sticky button bar were see-through. On a scrolled sheet the title lay on top of
    the first field ("Kosten aanpassen") and the buttons on top of the totals ("Nieuwe factuur", factuur bekijken). */
-html body #modalRoot#modalRoot#modalRoot#modalRoot .modal>:is(.modal-head,.modal-foot){background-color:inherit!important;z-index:2}
+html body #modalRoot#modalRoot#modalRoot#modalRoot .modal>.modal-foot{background-color:inherit!important;z-index:2}
+/* (desktop only: on the phone the title scrolls with the sheet, and a filled title would cover the grab handle) */
+@media (min-width:821px){html body #modalRoot#modalRoot#modalRoot#modalRoot .modal>.modal-head{background-color:inherit!important;z-index:2}}
