@@ -201,7 +201,7 @@
     var plan='',since='';
     try{var b=billingSnapshot;if(b&&b.plan)plan=call('billingPlanLabel',b.plan)||''}catch(e){}
     try{var u=currentUser&&currentUser.supabaseUser;if(u&&u.created_at){var d=new Date(u.created_at);if(!isNaN(d))since='Lid sinds '+MONTHS[d.getMonth()]+' '+d.getFullYear()}}catch(e){}
-    var line=[plan?'Boekuna '+plan:'Boekuna',since].filter(Boolean).join(' · ');
+    var line=[plan,since].filter(Boolean).join(' · ');
     var el=document.createElement('span');el.className='bk-member';el.innerHTML='<span class="bk-member-mark">Boekuna<i>.</i></span><span class="bk-member-line">'+esc(line)+'</span>';
     card.classList.add('bk-member-card');card.appendChild(el);
   }
