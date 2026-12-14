@@ -397,7 +397,7 @@ appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/feedback.js?v=2
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/document-viewer.js?v=20261008f"></script>\n');
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/native-local-first.js?v=20261008a"></script>\n');
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/sortable.min.js?v=1.15.6" defer></script>\n<script src="/assets/look.js?v=20261212a"></script>\n');
-appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/motion.js?v=20261213a"></script>\n');
+appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/motion.js?v=20261214a"></script>\n');
 // Press feel (Kwin 2026-10-26): buttons sink under a finger and tick on a phone. Its stylesheet goes last in the document's
 // own <head> (the first </head>; later ones sit inside print templates in the script).
 {const headEnd=appHtml.indexOf('</head>');if(headEnd<0)throw new Error('Missing app document marker: </head>');
@@ -424,7 +424,7 @@ appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/gevoel.js?v=202
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/helder.js?v=20261101b"></script>\n');
 // UI-trucs (Kwin 2026-11-04): Revolut, iPhone and competitor patterns so every screen says one thing one way. Last in the head
 // and last in the body: the ask sheet, small cents everywhere, links without underline, the title that stays when you scroll.
-{const headEnd=appHtml.indexOf('</head>');appHtml=appHtml.slice(0,headEnd)+'<link rel="stylesheet" href="/assets/klopt.css?v=20261105a">\n'+'<link rel="stylesheet" href="/assets/strak.css?v=20261213a">\n'+'<link rel="stylesheet" href="/assets/premium.css?v=20261213c">\n'+'<link rel="stylesheet" href="/assets/titanium.css?v=20261213b">\n'+'<link rel="stylesheet" href="/assets/puntjes.css?v=20261213c">\n'+appHtml.slice(headEnd);}
+{const headEnd=appHtml.indexOf('</head>');appHtml=appHtml.slice(0,headEnd)+'<link rel="stylesheet" href="/assets/klopt.css?v=20261105a">\n'+'<link rel="stylesheet" href="/assets/strak.css?v=20261213a">\n'+'<link rel="stylesheet" href="/assets/premium.css?v=20261213c">\n'+'<link rel="stylesheet" href="/assets/titanium.css?v=20261213b">\n'+'<link rel="stylesheet" href="/assets/puntjes.css?v=20261213c">\n'+'<link rel="stylesheet" href="/assets/kleurvast.css?v=20261214a">\n'+appHtml.slice(headEnd);}
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/klopt.js?v=20261213a"></script>\n');
 // Premium gevoel (Kwin 2026-12-12): last, after gevoel and klopt, so it wraps their versions of the overview and search.
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/premium.js?v=20261213d"></script>\n');
@@ -457,7 +457,7 @@ for(const asset of ['boekuna-app-favicon.svg','document-review-v2.js','document-
   if(!fs.existsSync(sourceFile))throw new Error('Missing app-only review asset: '+asset);
   fs.copyFileSync(sourceFile,path.join(appAssetsTarget,asset));
 }
-for(const asset of ['press.css','press.js','handig.css','handig.js','vegen.js','desktop.css','desktop.js','vertrouwen.css','vertrouwen.js','gevoel.css','gevoel.js','helder.css','helder.js','zoeken.css','klopt.css','klopt.js','strak.css','premium.css','premium.js','titanium.css','puntjes.css'])fs.copyFileSync(path.join(root,'kwinest','app-assets',asset),path.join(appAssetsTarget,asset));
+for(const asset of ['press.css','press.js','handig.css','handig.js','vegen.js','desktop.css','desktop.js','vertrouwen.css','vertrouwen.js','gevoel.css','gevoel.js','helder.css','helder.js','zoeken.css','klopt.css','klopt.js','strak.css','premium.css','premium.js','titanium.css','puntjes.css','kleurvast.css'])fs.copyFileSync(path.join(root,'kwinest','app-assets',asset),path.join(appAssetsTarget,asset));
 
 // Assistant integration is app-only. Keep shared public mobile assets byte-identical
 // to the marketing source and patch only the generated product artifact.

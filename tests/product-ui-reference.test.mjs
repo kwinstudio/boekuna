@@ -230,10 +230,11 @@ try{
         probe.remove();
         return result;
       });
-      assert.equal(semanticColours.success.color,'rgb(23, 122, 49)',browserName+' success must use semantic green');
-      assert.equal(semanticColours.warning.color,'rgb(180, 83, 9)',browserName+' warning must use amber');
-      assert.equal(semanticColours.error.color,'rgb(194, 54, 43)',browserName+' error must use red');
-      assert.equal(semanticColours.info.color,'rgb(37, 99, 235)',browserName+' info must use blue');
+      // kleurvast.css (Kwin 2026-12-14: the app is blue, no old green): status colours are the titanium tokens.
+      assert.equal(semanticColours.success.color,'rgb(31, 122, 74)',browserName+' success must use the titanium green');
+      assert.equal(semanticColours.warning.color,'rgb(17, 17, 19)',browserName+' warning is ink on grey (no amber in titanium)');
+      assert.equal(semanticColours.error.color,'rgb(196, 21, 43)',browserName+' error must use the titanium red');
+      assert.equal(semanticColours.info.color,'rgb(10, 102, 216)',browserName+' info must use the one blue');
       assert.equal(semanticColours.primary.background,'rgb(10, 102, 216)',browserName+' primary action must use the one titanium blue');
       assert.equal(semanticColours.primary.color,'rgb(255, 255, 255)',browserName+' blue primary action must use white text');
       const dashboardLabels=await page.locator('.dashboard-kpi-label').allTextContents();
@@ -600,12 +601,13 @@ try{
         const style=el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,image:s.backgroundImage,color:s.color}};
         return {root:style(root),side:style(side),primary:style(primary)};
       });
-      assert.equal(authPalette.root.background,'rgb(246, 247, 248)',browserName+' auth canvas must use product neutral background');
+      // kleurvast.css (Kwin 2026-12-14): login and sign-up follow the titanium app look, no old green.
+      assert.equal(authPalette.root.background,'rgb(242, 242, 244)',browserName+' auth canvas must use the titanium page grey');
       assert.equal(authPalette.root.image,'none',browserName+' auth canvas must not use a gradient');
-      assert.equal(authPalette.side.background,'rgb(236, 250, 238)',browserName+' auth side must use soft BOEKUNA green');
+      assert.equal(authPalette.side.background,'rgb(242, 242, 244)',browserName+' auth side must use the titanium page grey');
       assert.equal(authPalette.side.image,'none',browserName+' auth side must not use a gradient');
-      assert.equal(authPalette.primary.background,'rgb(99, 212, 113)',browserName+' auth primary action must use BOEKUNA green');
-      assert.equal(authPalette.primary.color,'rgb(27, 31, 35)',browserName+' auth primary action must use anthracite text');
+      assert.equal(authPalette.primary.background,'rgb(10, 102, 216)',browserName+' auth primary action must use the one blue');
+      assert.equal(authPalette.primary.color,'rgb(255, 255, 255)',browserName+' auth primary action must use white text');
       await axe(page,browserName+' auth login');
       await page.screenshot({path:path.join(evidence,'auth-login-1440-'+browserName+'.png'),fullPage:true});
       await page.evaluate(()=>showAuth('register'));

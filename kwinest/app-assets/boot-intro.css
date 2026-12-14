@@ -11,7 +11,7 @@
   --boot-bg:#F5F5F7;
   --boot-ink:#0A0A0A;
   --boot-muted:#5E6870;
-  --boot-green:#3DDC84;
+  --boot-green:#0A66D8; /* the app blue (titanium --t-accent); was huisstijl-D green until 2026-12-14 */
   --boot-glow:rgba(10,10,10,.04);
   --boot-doc:#FFFFFF;
   --boot-doc-line:#E2E6E9;
@@ -38,6 +38,7 @@
   user-select:none;
 }
 html[data-theme="dark"] .boot-intro{
+  --boot-green:#4C9BFF;
   --boot-bg:#0A0A0A;
   --boot-ink:#F5F5F7;
   --boot-muted:#A3ADB5;

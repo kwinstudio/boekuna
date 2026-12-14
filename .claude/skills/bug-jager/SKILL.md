@@ -14,6 +14,11 @@ already uses, against the real built app with fictional data, so it needs no log
 
 - `tests/ui-guard-phone-browser.test.mjs` runs in CI on every app PR: automatic UI checks + axe + a pixel comparison
   with the approved iPhone screenshots in `tests/visual-baselines/phone/`. It catches what is measurable.
+- `tests/kleurvast-browser.test.mjs` (CI) walks every page with its fold-outs open, every sheet, the menu and the login
+  and sign-up screen on phone and desktop, light and dark, and fails on look drift: any colour outside titanium (an old
+  green, an amber, a purple), a Boekuna wordmark that is not the real logo with the blue dot, a + that is not exactly in
+  the middle of the tab bar (320/390/430 px, also scrolled) and unreadable text (axe contrast). The sweep below runs the
+  same checks (`kleur`, `logo`, `plus`). Fix a leftover in `kwinest/app-assets/kleurvast.css` with a token.
 - This skill is for what a test cannot know yet: a flow that feels wrong, a label that says the same thing twice, a
   sheet that jumps, a swipe that lands half-way. Do it before a release and after a big look change.
 
