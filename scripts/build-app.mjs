@@ -428,6 +428,8 @@ appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/helder.js?v=202
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/klopt.js?v=20261213a"></script>\n');
 // Premium gevoel (Kwin 2026-12-12): last, after gevoel and klopt, so it wraps their versions of the overview and search.
 appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/premium.js?v=20261213d"></script>\n');
+// E-factuur + Peppol (Kwin 2026-12-14, "Fix peppol"): UBL download and Versturen via Peppol in the invoice sheet.
+appHtml=injectBeforeLast(appHtml,'</body>','<script src="/assets/e-factuur.js?v=20261214a"></script>\n');
 
 fs.rmSync(target,{recursive:true,force:true});
 fs.mkdirSync(target,{recursive:true});
@@ -457,7 +459,7 @@ for(const asset of ['boekuna-app-favicon.svg','document-review-v2.js','document-
   if(!fs.existsSync(sourceFile))throw new Error('Missing app-only review asset: '+asset);
   fs.copyFileSync(sourceFile,path.join(appAssetsTarget,asset));
 }
-for(const asset of ['press.css','press.js','handig.css','handig.js','vegen.js','desktop.css','desktop.js','vertrouwen.css','vertrouwen.js','gevoel.css','gevoel.js','helder.css','helder.js','zoeken.css','klopt.css','klopt.js','strak.css','premium.css','premium.js','titanium.css','puntjes.css','kleurvast.css'])fs.copyFileSync(path.join(root,'kwinest','app-assets',asset),path.join(appAssetsTarget,asset));
+for(const asset of ['press.css','press.js','handig.css','handig.js','vegen.js','desktop.css','desktop.js','vertrouwen.css','vertrouwen.js','gevoel.css','gevoel.js','helder.css','helder.js','zoeken.css','klopt.css','klopt.js','strak.css','premium.css','premium.js','titanium.css','puntjes.css','kleurvast.css','e-factuur.js'])fs.copyFileSync(path.join(root,'kwinest','app-assets',asset),path.join(appAssetsTarget,asset));
 
 // Assistant integration is app-only. Keep shared public mobile assets byte-identical
 // to the marketing source and patch only the generated product artifact.
