@@ -157,6 +157,10 @@ on:
       - "tests/paid-without-sending-browser.test.mjs"
       - "tests/depreciation-browser.test.mjs"
       - "tests/payment-qr-browser.test.mjs"
+      - "kwinest/app-assets/e-factuur.js"
+      - "supabase/functions/peppol/**"
+      - "tests/e-factuur.test.mjs"
+      - "tests/e-factuur-browser.test.mjs"
       - "tests/cashflow-recurrence.test.mjs"
       - "tests/cashflow-recurrence-browser.test.mjs"
       - "tests/planned-cash-sql-isolation.test.mjs"
@@ -531,6 +535,9 @@ jobs:
           BOOKUNA_BROWSER=webkit node tests/depreciation-browser.test.mjs
           node tests/payment-qr-browser.test.mjs
           BOOKUNA_BROWSER=webkit node tests/payment-qr-browser.test.mjs
+          node tests/e-factuur.test.mjs
+          node tests/e-factuur-browser.test.mjs
+          BOOKUNA_BROWSER=webkit node tests/e-factuur-browser.test.mjs
           node tests/document-type-routing-browser.test.mjs
           BOOKUNA_BROWSER=webkit node tests/document-type-routing-browser.test.mjs
       - name: Storage status and conflict-safe retry
