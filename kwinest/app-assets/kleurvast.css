@@ -93,3 +93,23 @@ html body #mainApp#mainApp#mainApp#mainApp#mainApp #content .product-page-action
 html body #mainApp#mainApp#mainApp#mainApp#mainApp#mainApp #content :is(.financial-table,table) .badge.warn:not(#cloudSyncBadge){background:transparent!important;box-shadow:none!important}
 /* Feedback sheet (outside #mainApp): its own primary button had anthracite text on the old green; on blue it needs the on-accent text. */
 html body .fb-backdrop .fb-sheet .btn.primary,html body .fb-backdrop .fb-sheet .btn.primary *{color:var(--t-on-accent)!important}
+/* E2E-check 2026-12-14: invoice step 1 "Zoek een klant" showed a box inside a box: the titanium input rule gave the inner
+   field its own hairline and corners. The label is the field; the input inside is bare. Focus ring on the label (blue, not
+   the old green of look.css). */
+html body :is(#mainApp#mainApp#mainApp#mainApp#mainApp#mainApp,#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot) .invoice-customer-search{border:.5px solid var(--t-hair)!important;border-radius:var(--t-r-in)!important;background:var(--t-card-solid)!important;corner-shape:squircle}
+html body :is(#mainApp#mainApp#mainApp#mainApp#mainApp#mainApp,#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot) .invoice-customer-search:focus-within{outline:2px solid var(--t-accent)!important;outline-offset:1px!important;border-color:transparent!important}
+html body :is(#mainApp#mainApp#mainApp#mainApp#mainApp#mainApp,#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot) .invoice-customer-search input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([class*="amount"]){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;min-height:0!important}
+/* Phone invoice view: the "Te laat" chip was squeezed onto two lines next to "121 dagen te laat · vervaldatum …" (same
+   words twice). Chip on one line, the date line under it. */
+@media (max-width:820px){
+  html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .invoice-view-summary .invoice-view-status{flex-wrap:wrap!important;row-gap:6px!important}
+  html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .invoice-view-summary .invoice-view-status .badge{flex:none!important;white-space:nowrap!important}
+  html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .invoice-view-summary .invoice-view-due{flex:1 0 100%!important;text-align:center!important}
+  html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .invoice-view-summary .invoice-view-due::before{content:none!important}
+}
+/* Desktop invoice form: "Kies een klant…" touched the next heading "Datum & betaling" (sections had no gap). */
+html body #modalRoot#modalRoot#modalRoot#modalRoot .invoice-editor-section+.invoice-editor-section{margin-top:18px!important}
+/* Desktop Overzicht: "Aangifte vóór 31 jan · nog 48 dagen" was cut to "Aangifte vóór 31 jan ·…" in the narrow btw tile. */
+html body #mainApp#mainApp#mainApp#mainApp#mainApp #content .dashboard-kpi .kpi-deadline{white-space:normal!important;text-overflow:clip!important;overflow:visible!important}
+/* Kosten "Waar?" (a field with suggestions): the browser drew a raw black ▼ in it. The suggestions still open on typing. */
+html body :is(#mainApp,#modalRoot) input[list]::-webkit-calendar-picker-indicator{display:none!important;opacity:0!important}

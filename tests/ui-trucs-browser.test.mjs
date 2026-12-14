@@ -107,7 +107,7 @@ try{
 
     // 4. A late invoice says how late it is, a fresh one when it is due.
     await page.evaluate(()=>viewInvoice('i1'));
-    assert.match(await page.locator('#modalRoot .invoice-view-due').innerText(),/^31 dagen te laat · vervaldatum \d+ \w+ \d{4}$/);
+    assert.match(await page.locator('#modalRoot .invoice-view-due').innerText(),/^vervaldatum \d+ \w+ \d{4} · 31 dagen geleden$/);
     await page.evaluate(()=>{closeModal();viewInvoice('i3')});
     assert.match(await page.locator('#modalRoot .invoice-view-due').innerText(),/^vervalt \d+ \w+ \d{4}$/);
     // 15. And what you have with that customer this year.
