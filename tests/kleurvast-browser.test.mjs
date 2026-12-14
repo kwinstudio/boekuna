@@ -13,7 +13,7 @@
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {buildApp,startAppServer} from './lib/app-fixture.mjs';
-import {KLEUR_AUDIT,LOGO_AUDIT,PLUS_AUDIT} from './lib/kleur-audit.mjs';
+import {KLEUR_AUDIT,LOGO_AUDIT,PLUS_AUDIT,MIDDEN_AUDIT} from './lib/kleur-audit.mjs';
 import {AXE_SOURCE} from './lib/ui-audit.mjs';
 
 const browserName=process.env.BOOKUNA_BROWSER||'chromium';
@@ -31,6 +31,7 @@ const run=async(page,label,{logo=true,plus=false}={})=>{
   screens++;
   for(const f of await page.evaluate(KLEUR_AUDIT+'({fullPage:true})'))problems.push(`${label} · kleur · ${f.where} · ${f.prop} ${f.colour}${f.text?' "'+f.text+'"':''}`);
   if(logo)for(const f of await page.evaluate(LOGO_AUDIT+'()'))problems.push(`${label} · logo · ${f.where} · ${f.text}`);
+  for(const f of await page.evaluate(MIDDEN_AUDIT+'()'))problems.push(`${label} · midden · ${f.where} · ${f.text}`);
   if(plus)for(const f of await page.evaluate(PLUS_AUDIT+'()'))problems.push(`${label} · plus · ${f.text}`);
   // A recoloured button must still be readable: axe colour contrast (WCAG AA) on what is on screen.
   if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({content:AXE_SOURCE});

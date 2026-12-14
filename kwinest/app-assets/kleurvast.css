@@ -84,6 +84,9 @@ html body :is(#mainApp#mainApp#mainApp#mainApp#mainApp,#modalRoot#modalRoot) :is
 html body #modalRoot#modalRoot#modalRoot#modalRoot#modalRoot#modalRoot .tx-direction-option:has(input:checked) span{color:var(--t-ink)!important}
 /* Phone menu open: the round + no longer shines through the menu glass. */
 @media (max-width:820px){html body:has(#sidebar.open) #mainApp#mainApp .topbar #quickNew{opacity:0!important;pointer-events:none!important}}
+/* Kwin 2026-12-14 "dit staat scheef": an old .btn side padding (0 18px) survived on the round +, so the + sign sat 4 px right
+   of the centre of the blue circle. The circle has no padding; the icon is centred by the grid. Checked by MIDDEN_AUDIT. */
+@media (max-width:820px){html body #mainApp#mainApp#mainApp#mainApp#mainApp#mainApp .topbar #quickNew{padding:0!important;gap:0!important;grid-template-columns:auto!important;justify-content:center!important;align-content:center!important}}
 /* Desktop Bank: the help link sat 32 px high next to two 44 px buttons. */
 html body #mainApp#mainApp#mainApp#mainApp#mainApp #content .product-page-actions .link-btn{min-height:44px!important;display:inline-flex!important;align-items:center!important}
 /* Desktop tables: "Te verwerken" was the only status with a square grey block behind it; all statuses are dot + text. */
