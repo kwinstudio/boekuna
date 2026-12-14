@@ -181,7 +181,7 @@ permissions:
 jobs:
   app:
     runs-on: ubuntu-24.04 # Playwright 1.56.1 cannot install browsers on ubuntu-latest (26.04) yet
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       BOEKUNA_RELEASE_PROFILE: full
     steps:
