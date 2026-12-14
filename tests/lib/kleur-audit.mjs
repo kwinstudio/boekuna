@@ -9,7 +9,8 @@
 //               or a teal shadow is reported with the element and the property.
 //  LOGO_AUDIT   Every Boekuna wordmark in the app is the real logo (Onest outlines drawn by kleurvast.css) with the
 //               dot in the app blue, and no old logo file (the teal "B" symbol) is on screen.
-//  PLUS_AUDIT   Phone: the round + sits exactly in the middle of the tab bar (both axes) and is the app blue.
+//  PLUS_AUDIT   Phone: the round + sits exactly in the middle of the tab bar (both axes), its + sign in the middle of the circle, and is the app blue.
+//  MIDDEN_AUDIT Every round icon button shows its icon exactly in the middle.
 export const KLEUR_AUDIT=`(opts=>{
   opts=opts||{};
   const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -89,6 +90,8 @@ export const PLUS_AUDIT=`(()=>{
   if(Math.abs(fx-nx)>1.5)out.push({check:'plus',where:'#quickNew',text:'not in the middle of the tab bar: x '+fx.toFixed(1)+' vs '+nx.toFixed(1)});
   if(Math.abs(fy-ny)>1.5)out.push({check:'plus',where:'#quickNew',text:'not vertically centred on the tab bar: y '+fy.toFixed(1)+' vs '+ny.toFixed(1)});
   if(Math.abs(f.width-f.height)>0.5)out.push({check:'plus',where:'#quickNew',text:'not round: '+f.width+'x'+f.height});
+  const icon=fab.querySelector('svg');
+  if(icon){const i=icon.getBoundingClientRect(),ix=i.left+i.width/2,iy=i.top+i.height/2;if(Math.abs(ix-fx)>0.75||Math.abs(iy-fy)>0.75)out.push({check:'plus',where:'#quickNew svg',text:'the + sign is not in the middle of the circle: '+(ix-fx).toFixed(1)+' / '+(iy-fy).toFixed(1)+' px'})}
   const tabs=[...nav.querySelectorAll('a,button')].filter(t=>t.getBoundingClientRect().width>0&&t!==fab);
   const gaps=tabs.map(t=>{const r=t.getBoundingClientRect();return Math.abs(r.left+r.width/2-fx)}).sort((a,b)=>a-b);
   if(gaps.length>=4&&Math.abs(gaps[0]-gaps[1])>2)out.push({check:'plus',where:'#quickNew',text:'tabs left and right of the + are not equally far: '+gaps.slice(0,2).map(g=>g.toFixed(1)).join(' / ')});
@@ -99,3 +102,21 @@ export const PLUS_AUDIT=`(()=>{
   if(!document.querySelector('.modal,[role="dialog"][aria-modal="true"],#sidebar.open')&&!(hit===fab||fab.contains(hit)))out.push({check:'plus',where:'#quickNew',text:'something lies on top of the +: '+(hit&&hit.className)});
   return out;
 })`;
+
+// MIDDEN_AUDIT: every round icon button (circle, one icon, no visible text) shows its icon exactly in the middle.
+// Kwin 2026-12-14: the + sign sat 4 px right of the centre of the blue circle (a leftover 18 px side padding).
+export const MIDDEN_AUDIT=`(()=>{
+  const out=[];
+  for(const b of document.querySelectorAll('button,a,[role="button"]')){
+    const r=b.getBoundingClientRect();if(r.width<24||r.height<24||Math.abs(r.width-r.height)>1)continue;
+    if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)continue;
+    const s=getComputedStyle(b);if(s.visibility==='hidden'||s.display==='none'||parseFloat(s.opacity)<0.5)continue;
+    if(parseFloat(s.borderTopLeftRadius)<r.width/2-1)continue;
+    const icons=[...b.querySelectorAll('svg')].filter(i=>i.getBoundingClientRect().width>0);if(icons.length!==1)continue;
+    if((b.innerText||'').trim())continue;
+    const i=icons[0].getBoundingClientRect(),dx=i.left+i.width/2-(r.left+r.width/2),dy=i.top+i.height/2-(r.top+r.height/2);
+    if(Math.abs(dx)>1||Math.abs(dy)>1)out.push({check:'midden',where:(b.id?'#'+b.id:b.tagName.toLowerCase()+'.'+String(b.className).split(' ').slice(0,2).join('.')),text:'icon off-centre by '+dx.toFixed(1)+' / '+dy.toFixed(1)+' px'});
+  }
+  return out;
+})`;
+
