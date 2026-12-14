@@ -15,6 +15,7 @@ if(!fs.existsSync(path.join(root,'tests/lib/app-fixture.mjs')))throw new Error('
 const load=p=>import(pathToFileURL(path.join(root,p)).href);
 const {buildApp,startAppServer}=await load('tests/lib/app-fixture.mjs');
 const {UI_AUDIT,AXE_SOURCE}=await load('tests/lib/ui-audit.mjs');
+const {KLEUR_AUDIT,LOGO_AUDIT,PLUS_AUDIT}=await load('tests/lib/kleur-audit.mjs');
 const require=createRequire(path.join(root,'tests/package.json'));
 const {chromium,webkit}=require('playwright');
 
@@ -51,6 +52,9 @@ try{
         await page.waitForTimeout(700);
         const opts=name==='sheet-zoeken'?{root:'#headerSearchPanel'}:{};
         const findings=await page.evaluate(UI_AUDIT+'('+JSON.stringify(opts)+')');
+        // Look drift: colours outside titanium, a fake logo, a + that is off-centre (tests/lib/kleur-audit.mjs).
+        for(const f of await page.evaluate(KLEUR_AUDIT+'()'))findings.push({check:'kleur',where:f.where,text:f.prop+' '+f.colour});
+        for(const f of [...await page.evaluate(LOGO_AUDIT+'()'),...(device==='phone'?await page.evaluate(PLUS_AUDIT+'()'):[])])findings.push(f);
         await page.addScriptTag({content:AXE_SOURCE});
         const axe=(await page.evaluate(async()=>(await window.axe.run([...document.querySelectorAll('[role="dialog"][aria-modal="true"]')].pop()||document.body,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations)).map(v=>({id:v.id,help:v.help,nodes:v.nodes.slice(0,3).map(n=>n.target.join(' '))}));
         const shot=`${device}-${scheme}-${name}.png`;

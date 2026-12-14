@@ -226,7 +226,7 @@
       if(!kind)return;
       var html='';
       if(kind!=='profit'&&kind!=='sales'&&kind!=='costs')return;
-      var color=kind==='sales'?'#63D471':kind==='costs'?'#E5534B':'#3B82F6';
+      var color=kind==='sales'?'var(--t-omzet,#0A66D8)':kind==='costs'?'var(--t-kosten,#8A8D94)':'var(--t-winst,#1F7A4A)'; // titanium.css chart colours (kleurvast.css)
       if(kind==='profit'&&previous)html+=trendHtml(kind,current[kind],previous[kind],PREVIOUS[range.preset]);
       if(hasHistory)html+=sparkSvg(months.map(function(m){return m[kind]}),color);
       if(!html)return;

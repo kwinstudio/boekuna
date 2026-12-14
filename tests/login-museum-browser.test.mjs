@@ -70,7 +70,7 @@ try{
     await page.evaluate(()=>{document.documentElement.dataset.theme='dark'});
     const colors=await page.evaluate(()=>({bg:getComputedStyle(document.querySelector('.auth-museum')).backgroundColor,ink:getComputedStyle(document.querySelector('.auth-museum-word')).color}));
     assert.equal(colors.bg,'rgb(15, 19, 17)');
-    assert.equal(colors.ink,'rgb(241, 243, 242)');
+    assert.equal(colors.ink,'rgb(242, 242, 244)'); // titanium ink (kleurvast.css, 2026-12-14)
     await page.close();
   }
 

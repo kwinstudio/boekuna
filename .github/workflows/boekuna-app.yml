@@ -47,6 +47,9 @@ on:
       - "tests/puntjes-browser.test.mjs"
       - "tests/ui-guard-phone-browser.test.mjs"
       - "tests/lib/ui-audit.mjs"
+      - "kwinest/app-assets/kleurvast.css"
+      - "tests/kleurvast-browser.test.mjs"
+      - "tests/lib/kleur-audit.mjs"
       - "tests/visual-baselines/**"
       - ".claude/skills/bug-jager/**"
       - "tests/ui-trucs-browser.test.mjs"
@@ -178,7 +181,7 @@ permissions:
 jobs:
   app:
     runs-on: ubuntu-24.04 # Playwright 1.56.1 cannot install browsers on ubuntu-latest (26.04) yet
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       BOEKUNA_RELEASE_PROFILE: full
     steps:
@@ -323,6 +326,10 @@ jobs:
         run: |
           node tests/puntjes-browser.test.mjs
           BOOKUNA_BROWSER=webkit node tests/puntjes-browser.test.mjs
+      - name: Kleurvast (geen oud groen of andere losse kleuren, echt logo met blauwe punt, + midden in de tabbalk, leesbaar) — Chromium and WebKit
+        run: |
+          node tests/kleurvast-browser.test.mjs
+          BOOKUNA_BROWSER=webkit node tests/kleurvast-browser.test.mjs
       - name: UI guard (afgesneden tekst, overlap, tikvlakken, axe, schermfoto's gelijk aan de goedgekeurde) — Chromium and WebKit
         run: |
           node tests/ui-guard-phone-browser.test.mjs
