@@ -2399,6 +2399,10 @@ if(location.hostname==='kwinest-boekhouding.onrender.com'){
 <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9h18L12 3zM5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
 <symbol id="i-tax" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M7 18 17 6"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M7 20V5M3 9l4-4 4 4"/><path d="M17 4v15M13 15l4 4 4-4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M8 7h8M8 11h6"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 5a4 4 0 0 1 0 7M18 15c2.5.8 4 2.8 4 6"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16l1.5-5.5A2 2 0 0 1 8.4 9h7.2a2 2 0 0 1 1.9 1.5L19 16"/><path d="M3 16h18v3H3z"/><circle cx="7" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol>
@@ -2420,7 +2424,7 @@ if(location.hostname==='kwinest-boekhouding.onrender.com'){
   <div class="brand mobile-brand-row"><div class="bookuna-wordmark" aria-label="Boekuna">Boekuna<span aria-hidden="true">.</span><small>Boekhouden zonder gedoe</small></div><button class="mobile-drawer-close" id="mobileDrawerClose" type="button" aria-label="Menu sluiten">×</button></div>
   <div class="nav-group">Administratie</div>
   <button class="nav-item active" data-page="dashboard"><svg class="icon"><use href="#i-home"/></svg>Overzicht</button>
-  <button class="nav-item" data-page="insights"><svg class="icon"><use href="#i-chart"/></svg>Voor jou</button>
+  <button class="nav-item" data-page="insights"><svg class="icon"><use href="#i-spark"/></svg>Voor jou</button>
   <button class="nav-item" data-page="invoices"><svg class="icon"><use href="#i-file"/></svg>Inkomsten</button>
   <button class="nav-item" data-page="expenses"><svg class="icon"><use href="#i-receipt"/></svg>Kosten</button>
   <button class="nav-item" data-page="bank"><svg class="icon"><use href="#i-bank"/></svg>Bank</button>
@@ -2429,10 +2433,10 @@ if(location.hostname==='kwinest-boekhouding.onrender.com'){
   <div class="nav-group">Meer</div>
   <button class="nav-item" data-page="documents"><svg class="icon"><use href="#i-folder"/></svg><span>Bonnen</span><span id="documentAttentionBadge" class="document-attention-badge hidden" aria-label=""></span></button>
   <button class="nav-item" data-page="control"><svg class="icon"><use href="#i-check"/></svg>Controlecentrum</button>
-  <button class="nav-item" data-page="cashflow"><svg class="icon"><use href="#i-chart"/></svg>Cashflow</button>
-  <button class="nav-item" data-page="ledger"><svg class="icon"><use href="#i-file"/></svg>Grootboek</button>
+  <button class="nav-item" data-page="cashflow"><svg class="icon"><use href="#i-flow"/></svg>Cashflow</button>
+  <button class="nav-item" data-page="ledger"><svg class="icon"><use href="#i-book"/></svg>Grootboek</button>
   <button class="nav-item" data-page="contacts"><svg class="icon"><use href="#i-users"/></svg>Relaties</button>
-  <button class="nav-item" data-page="services"><svg class="icon"><use href="#i-file"/></svg>Diensten</button>
+  <button class="nav-item" data-page="services"><svg class="icon"><use href="#i-tag"/></svg>Diensten</button>
   <button class="nav-item" data-page="trips"><svg class="icon"><use href="#i-car"/></svg>Ritten & uren</button>
   <button class="nav-item" data-page="bookings"><svg class="icon"><use href="#i-clock"/></svg>Boekingen</button>
   <button class="nav-item" data-page="hours"><svg class="icon"><use href="#i-clock"/></svg>Uren & ritten</button>
@@ -6384,7 +6388,7 @@ else if(i.kind!=='credit'&&i.dueDate){const n=daysUntil(i.dueDate);row(n<0?`${-n
 return `<section class="invoice-timeline" aria-label="Wat er gebeurde"><h3>Wat er gebeurde</h3><ol>${rows.join('')}</ol></section>`}
 // Phone: the invoice opens with who, how much and its status on top ("Studio Noor · 2026-0002", € 544,50, "Openstaand · vervalt 13 okt").
 // UI-trucs 4 (Kwin 2026-11-04): once the due date has passed it is not "vervalt" any more but how many days late it is.
-function invoiceDueText(i){if(!i?.dueDate)return '';const n=daysUntil(i.dueDate);if(n<0)return (n===-1?'1 dag':-n+' dagen')+' te laat · vervaldatum '+dateNL(i.dueDate);if(n===0)return 'vervalt vandaag';return 'vervalt '+dateNL(i.dueDate)}
+function invoiceDueText(i){if(!i?.dueDate)return '';const n=daysUntil(i.dueDate);if(n<0)return 'vervaldatum '+dateNL(i.dueDate)+' · '+(n===-1?'1 dag':-n+' dagen')+' geleden';if(n===0)return 'vervalt vandaag';return 'vervalt '+dateNL(i.dueDate)}
 // UI-trucs 15 (Kwin 2026-11-04, like Revolut): a cost or an invoice shows what you have with that supplier or customer this
 // year, and one tap opens the list for that name over the whole year.
 function partyHistoryButton(target,key,value,title,detail){return `<button type="button" class="party-history" onclick="openPartyList('${target}','${key}',${esc(JSON.stringify(String(value)))})"><span class="party-history-text"><strong>${esc(title)}</strong><span>${esc(detail)}</span></span>${icon('i-chevron')}</button>`}
